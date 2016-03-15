@@ -32,7 +32,8 @@ ajax	|即“Asynchronous Javascript And XML”（异步JavaScript和XML），是
 ##2.3 自动识别是否是forwoad 页面连接
  
 ##2.4 分页页码,当前页码永远居中
- 
+
+![altText](image/taglib/1.png "title") 
 
 ##2.5 分页页码支持根据页码数字自动显示分页码个数
 见参数说明里面的 maxIndexPages参数
