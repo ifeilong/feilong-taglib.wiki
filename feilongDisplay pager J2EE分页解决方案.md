@@ -33,7 +33,7 @@ ajax	|即“Asynchronous Javascript And XML”（异步JavaScript和XML），是
  
 ##2.4 分页页码,当前页码永远居中
 
-![altText](image/taglib/1.png "title") 
+![center](image/taglib/1.png "center") 
 
 ##2.5 分页页码支持根据页码数字自动显示分页码个数
 见参数说明里面的 maxIndexPages参数
@@ -45,12 +45,12 @@ since (1.0.5 new feature)
 since (1.0.5 new feature)
 
 如可实现以下功能:
-
+![goto](image/taglib/2.png "goto")
  
 ##2.8 支持类似于淘宝最大分页码100 这样的控制
 如 可实现以下功能:
 
- 
+![maxsize](image/taglib/3.png "maxsize")
 
 见参数 maxShowPageNo (1.0.5 new feature)
 
@@ -71,7 +71,8 @@ since (1.4.0 new feature)
 http://127.0.0.1:8088/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88 
 ```
 带皮肤的页面效果:
- 
+
+![result](image/taglib/4.png "result")
  
 #4 跳转分页使用步骤
  
@@ -248,7 +249,7 @@ $("#commentPager").html(pagerAndContent.content);
 
 下面是渲染出来的html
 
-  
+![render](image/taglib/5.png "render")
 
 ##7.5 步骤4 点击页码,取到分页码值发送新的Ajax请求
 当点击分页码,需要取到分页码的数值,发送新的ajax请求到controller, 可以在上面的原理图中看出,每个非当前页码上的a标签均有一个pageNoValue自定义属性,因此,你可以使用下面的方式取到该值,并发送新页码ajax请求:
@@ -327,6 +328,8 @@ div.digg span.disabled         {border:1px solid #999;padding:2px 5px;margin:2px
 
  其中 digg是 皮肤名称,你也可以根据这样的层级结构,建个自己的皮肤 
 下图是内置皮肤 默认样式,您可以指定皮肤名字使用
+
+![css](image/taglib/6.png "css")
  
  
 ##8.2 默认的feilong-default-pager.vm代码
@@ -424,3 +427,4 @@ div.digg span.disabled         {border:1px solid #999;padding:2px 5px;margin:2px
 
 ##8.3 messages/feilong-pager.properties
  
+![i18n](image/taglib/7.png "i18n")
