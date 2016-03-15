@@ -167,7 +167,7 @@ preUrl	|上一页链接	|String	|1.0	|/pager?page=7&name=%E9%A3%9E%E5%A4%A9%E5%A
 nextUrl	|下一页链接	|String	|1.0	|/pager?page=9&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
 firstUrl	|第一页的链接	|String	|1.0	|/pager?page=1&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
 lastUrl	|最后一页的链接	|String	|1.0	|/pager?page=1000&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
-hrefUrlTemplate	|链接的模板,以便前端js 替换		|1.0	|/pager?page=-8888888&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
+hrefUrlTemplate	|链接的模板,以便前端js替换	|	|1.0	|/pager?page=-8888888&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
 startIteratorIndex	|开始迭代索引编号	|int	|1.0	|7
 endIteratorIndex	|结束迭代索引编号	|int	|1.0	|9
 iteratorIndexMap	|循环 迭代索引map key是编号，value 是页面链接	|LinkedHashMap<Integer, String>	|1.0	|"7": "/pager?page=7&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88","8": "/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88","9": "/pager?page=9&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88"
