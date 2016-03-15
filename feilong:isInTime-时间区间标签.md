@@ -7,8 +7,7 @@
 :---- | :---------|:---- | :---------| :---------
 date	|一个时间,如果为null,则使用当前时间	|false	|new Date()	|true
 beginDate	|开始时间,beginDate和 beginDateString 二者只能选择其一	|false	 |无	|true
-endDate	|结束时间,endDate和 endDateString 二者只能选择其一	|false	|无	|true
-				
+endDate	|结束时间,endDate和 endDateString 二者只能选择其一	|false	|无	|true	
 beginDateString	|开始时间,beginDate和 beginDateString 二者只能选择其一	|false	|无	|true
 endDateString	|结束时间,endDate和 endDateString 二者只能选择其一	|false	|无	|true
 pattern	|如果使用的 beginDateString 和 endDateString ,其format模式	|false	|无	|true
