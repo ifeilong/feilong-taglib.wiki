@@ -15,11 +15,10 @@ endDateString	|结束时间,endDate和 endDateString 二者只能选择其一	|f
 pattern	|如果使用的 beginDateString 和 endDateString ,其format模式	|false	|无	|true
 
 
-
 注: 
-		○ 要么设置 beginDate+endDate 
-		○ 要么设置 beginDateString+endDateString+pattern 
-		○ 此标签的实现为[] 闭区间的形式,适合时间非科学精准的项目
+* 要么设置 beginDate+endDate 
+* 要么设置 beginDateString+endDateString+pattern 
+* 此标签的实现为[] 闭区间的形式,适合时间非科学精准的项目
 
 示例:
 
