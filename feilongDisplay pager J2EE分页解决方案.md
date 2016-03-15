@@ -1,8 +1,3 @@
-feilongDisplay:pager
-J2EE分页解决方案
-v1.4.0
-
-
 #1 文档说明
 
 ##1.1 概述
@@ -192,7 +187,7 @@ pagerUrlTemplate	分页链接模板	PagerUrlTemplate	1.0.6	"pagerUrlTemplate":  
 #7 Ajax分页使用步骤
 ##7.1 步骤1 JS发送ajax分页请求
 
-```XML
+```JAVASCRIPT
 function loadPageData(pageNo) {
     console.clear();
     var url = _contextPath + "/item/commentajax/" + itemId + ".json";
@@ -219,7 +214,7 @@ $("#commentPager").html(pagerAndContent.content);
 
 ##7.2 步骤2 Controller接收请求并处理
 
-```XML
+```JAVA
 @ResponseBody
 @RequestMapping(value = { "/item/commentajax/{itemId}.json" },method = RequestMethod.POST,headers = HEADER_WITH_AJAX_SPRINGMVC)
     public PagerAndContent<CommentViewCommand> doHandler2(@PathVariable("itemId") Long itemId,HttpServletRequest request){
@@ -233,7 +228,7 @@ $("#commentPager").html(pagerAndContent.content);
 ```
 
 
-```XML
+```JAVA
     /**
      * 获得 pager content.
      *
@@ -261,7 +256,7 @@ $("#commentPager").html(pagerAndContent.content);
 拿到ajax 返回结果后, 你可以使用 
 
     
-```XML    
+```javascript    
 $("#commentPager").html(pagerAndContent.content);
 ```
 
@@ -278,7 +273,7 @@ $("#commentPager").html(pagerAndContent.content);
 ##7.5 步骤4 点击页码,取到分页码值发送新的Ajax请求
 当点击分页码,需要取到分页码的数值,发送新的ajax请求到controller, 可以在上面的原理图中看出,每个非当前页码上的a标签均有一个pageNoValue自定义属性,因此,你可以使用下面的方式取到该值,并发送新页码ajax请求:
 
-```XML
+```javascript
 $("#commentPager a:not(.btn-disabled)").live("click", function() {
     loadPageData($(this).attr("pageNoValue"));
 });
@@ -286,7 +281,7 @@ $("#commentPager a:not(.btn-disabled)").live("click", function() {
   
 ##7.6 关于自定义ajax velocity/pdp-pager-for-comment.vm 分页模板
 
-```XML
+```JAVA
 
 ##第一页不显示首页和上一页
 #if(1 != ${pagerVMParam.currentPageNo})
@@ -340,7 +335,7 @@ $("#commentPager a:not(.btn-disabled)").live("click", function() {
 ##8.1 内置皮肤样式说明
 如:
 
-```XML
+```CSS
 div.digg a                     {border:1px solid #aad;padding:2px 5px;margin:2px;color:#009;text-decoration:none}
 div.digg a:link             {color:#009;}
 div.digg a:visited             {color:#009;}
@@ -356,7 +351,7 @@ div.digg span.disabled         {border:1px solid #999;padding:2px 5px;margin:2px
  
 ##8.2 默认的feilong-default-pager.vm代码
 
-```XML
+```JAVA
 #**
     这是个示例或者默认的模板,通过这个模板,可以看到哪些变量可以使用
     每个商城可以使用这个模板,也可以自定义模板来使用
