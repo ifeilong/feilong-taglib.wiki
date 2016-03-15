@@ -153,27 +153,29 @@ maxShowPageNo	最多显示页数,(-1或者不设置,默认显示所有页数)
 在Pager vm 模板中可以使用的参数有 6.1 PagerVMParam对象 以及 6.2 i18nMap对象 (国际化使用的文案)
  
 ##6.1 PagerVMParam对象
-变量名称	说明	类型	since	示例数据
-totalCount	数据总数	int	1.0	1024
-skin	设定的皮肤	String	1.0	digg
-currentPageNo	当前页码	int	1.0	12
-allPageNo	总页数	int	1.0	103
-prePageNo	上一页页码	int	1.4.0	11
-nextPageNo	下一页页码	int	1.4.0	13
-pagerType	分页类型	PagerType	1.4.0	REDIRECT
-preUrl	上一页链接	String	1.0	/pager?page=7&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
-nextUrl	下一页链接	String	1.0	/pager?page=9&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
-firstUrl	第一页的链接	String	1.0	/pager?page=1&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
-lastUrl	最后一页的链接	String	1.0	/pager?page=1000&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
-hrefUrlTemplate	链接的模板,以便前端js 替换		1.0	/pager?page=-8888888&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
-startIteratorIndex	开始迭代索引编号	int	1.0	7
-endIteratorIndex	结束迭代索引编号	int	1.0	9
-iteratorIndexMap	循环 迭代索引map key是编号，value 是页面链接	LinkedHashMap
+
+变量名称	|说明	|类型	|since	|示例数据
+:---- | :---------|:---- | :---------| :---------
+totalCount	|数据总数	|int	|1.0	|1024
+skin	|设定的皮肤	|String	|1.0	|digg
+currentPageNo	|当前页码	|int	|1.0	|12
+allPageNo	|总页数	|int	|1.0	|103
+prePageNo	|上一页页码	|int	|1.4.0	|11
+nextPageNo	|下一页页码	|int	|1.4.0	|13
+pagerType	|分页类型	|PagerType	|1.4.0	|REDIRECT
+preUrl	|上一页链接	|String	|1.0	|/pager?page=7&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
+nextUrl	|下一页链接	|String	|1.0	|/pager?page=9&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
+firstUrl	|第一页的链接	|String	|1.0	|/pager?page=1&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
+lastUrl	|最后一页的链接	|String	|1.0	|/pager?page=1000&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
+hrefUrlTemplate	|链接的模板,以便前端js 替换		|1.0	|/pager?page=-8888888&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
+startIteratorIndex	|开始迭代索引编号	|int	|1.0	7
+endIteratorIndex	|结束迭代索引编号	|int	|1.0	9
+iteratorIndexMap	|循环 迭代索引map key是编号，value 是页面链接	|LinkedHashMap
 <Integer, String>	1.0	"7": "/pager?page=7&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",
 "8": "/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",
 "9": "/pager?page=9&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88"
-pageParamName	分页参数名称	String	1.0.6	pageNo
-pagerUrlTemplate	分页链接模板	PagerUrlTemplate	1.0.6	"pagerUrlTemplate":             {
+pageParamName	|分页参数名称	|String	|1.0.6	|pageNo
+pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate":             {
 "href": "/pager?page=-88888888&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",
 "templateValue": -88888888
 },
