@@ -12,13 +12,13 @@ value	|任意类型的值,最终toString 判断比较	|true	 |无	 |true
  
 示例:
 
-1.jsp 顶端 申明引用
+1. jsp 顶端 申明引用
 
 ```XML
 <%@ taglib prefix="feilong" uri="http://java.feilong.com/tags-common"%>
 ```
 
-2.代码编写  
+2. 代码编写  
 
 场景描述:
 循环输出100个商品,每个商品 如果是限量款,那么显示"限量发售"(不想在command 里面加标识字段)
@@ -57,7 +57,7 @@ value	|任意类型的值,最终toString 判断比较	|true	 |无	 |true
 
 可以看出来,使用feilong:isContain 代码比较简洁易懂
 
-3.原理说明:
+3. 原理说明:
 
 collection参数 ,会被转成 Iterator,支持  数组,Collection,Iterator,逗号分隔的String
 再循环 Iterator, 每个值toString 和 传入的 value.toString() 判断
