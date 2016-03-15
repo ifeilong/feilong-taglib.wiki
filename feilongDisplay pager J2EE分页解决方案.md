@@ -121,7 +121,7 @@ pageSize	|每一页显示多少个数据|	Integer	|1.0	|20	|true
 vmPath|	分页解析的vm模版	|String|	1.0|	velocity/feilong-default-pager.vm	|true
 skin	|皮肤,内置24种常用皮肤 *需要引入feilong-pager.css	|String	|1.0	|digg	|true
 pageParamName	|url分页页码参数	|String	|1.0	|pageNo|	true
-maxIndexPages (deprecated )	|最多显示多少个导航页码,如果maxIndexPages 是0或者null,那么根据allpageNo,采用自动调节长度功能,因为,如果页码大于1000的时候, ,如果还是10页码的显示(1001,1002,1003,1004,1005,1006,1007,1008,1009,1010) 显示上面会很长 ,会打乱页面布局 •	当大于1000的页码 显示6个 即 1001,1002,1003,1004,1005,1006 类似于这样的 •	当大于100的页码 显示8个 即 101,102,103,104,105,106,107,108 类似于这样的 •	其余,默认显示10条  deprecated  参数名字取得不好,在将来的版本会更改替换,不建议使用这个参数	|Integer	|1.0|	-	|true
+maxIndexPages (deprecated )	|最多显示多少个导航页码,如果maxIndexPages 是0或者null,那么根据allpageNo,采用自动调节长度功能,因为,如果页码大于1000的时候,如果还是10页码的显示(1001,1002,1003,1004,1005,1006,1007,1008,1009,1010) 显示上面会很长 ,会打乱页面布局 <br>•	当大于1000的页码 显示6个 即 1001,1002,1003,1004,1005,1006 类似于这样的<br> •	当大于100的页码 显示8个 即 101,102,103,104,105,106,107,108 类似于这样的 <br>•	其余,默认显示10条  <br>deprecated  参数名字取得不好,在将来的版本会更改替换,不建议使用这个参数	|Integer	|1.0|	-	|true
 locale	|国际化语言	|Locale	|1.0.5	|Locale.getDefault()	|true
 charsetType	|url编码	|String	|1.0.5	|UTF-8	|true
 pagerHtmlAttributeName|	vm被解析出来的文本,会被存在在这个变量中,作用域为pageContext,以便重复使用,比如某些页面,上面下面都要显示同样的分页,方便用户操作此外,此变量名称允许变更,以便实现,同一页页面不同功能的的分页.	|String	|1.0.5	|feilongPagerHtml	|true
