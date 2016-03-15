@@ -2,10 +2,12 @@
  
 
 自定义标签参数说明:( feilong:isContain)
- 
-参数	说明	是否必须required	默认	是否支持动态参数
-collection	一个集合,将会被转成Iterator,可以为逗号隔开的字符串,会被分隔成Iterator	true	无	true
-value	任意类型的值,最终toString 判断比较	true	 无	 true
+
+
+参数	|说明	|是否必须required	|默认	|是否支持动态参数
+:---- | :---------|:---- | :---------| :---------
+collection	|一个集合,将会被转成Iterator,可以为逗号隔开的字符串,会被分隔成Iterator	|true	|无	|true
+value	|任意类型的值,最终toString 判断比较	|true	 |无	 |true
 
  
 示例:
