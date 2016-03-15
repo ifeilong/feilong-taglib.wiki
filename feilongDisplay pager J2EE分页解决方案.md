@@ -239,7 +239,6 @@ $("#commentPager").html(pagerAndContent.content);
      * @return the pager content
      */
     private String getPagerContent(Integer totalCount,HttpServletRequest request){
-        
         PagerParams pagerParams = new PagerParams(totalCount, PagerType.NO_REDIRECT);
         //评论的分页模板
         pagerParams.setVmPath("velocity/pdp-pager-for-comment.vm");
@@ -247,8 +246,7 @@ $("#commentPager").html(pagerAndContent.content);
         pagerParams.setCurrentPageNo(getPageNoParam(request));
         return PagerBuilder.buildPagerContent(pagerParams);
     }
-    
-    ```
+```
 
 上面方法中,关键参数是  PagerType.NO_REDIRECT,标识渲染出来的html代码不需要跳转
 
