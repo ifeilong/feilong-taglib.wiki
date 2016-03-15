@@ -3,73 +3,15 @@ J2EE分页解决方案
 v1.4.0
 
 
+#1 文档说明
 
-
- 
-修订历史
-
-日期	版本	描述	作者	审核人
-2010-01-17	1.0.0	Draft	金鑫	
-2012-03-19	1.0.2	丰富了自定义标签的参数	金鑫	
-2013-03-11	1.0.4	性能大幅优化	金鑫	
-2014-05-03	1.0.5	支持国际化
-内置文本框页码输入快速跳转
-支持类似于淘宝最大分页码100 这样的控制	金鑫	
-2014-05-07	1.0.6	丰富了自定义velocity 分页模板可用参数	金鑫	
-2015-06-12	1.2.1	重新整理文档	金鑫	
-2015-09-02	1.4.0	支持ajax分页	金鑫	
-
-
-
- 
-目录
-1 文档说明	5
-1.1 概述	5
-1.2 阅读对象	5
-1.3 专业术语	5
-2 特性介绍	6
-2.1 支持皮肤切换	6
-2.2 支持自定义velocity分页模版	6
-2.3 自动识别是否是forwoad 页面连接	6
-2.4 分页页码,当前页码永远居中	6
-2.5 分页页码支持根据页码数字自动显示分页码个数	6
-2.6 支持国际化	6
-2.7 内置文本框页码输入快速跳转	7
-2.8 支持类似于淘宝最大分页码100 这样的控制	7
-2.9 经过大型项目检验,通用严格的安全扫描测试	8
-2.10 支持ajax分页	8
-3 演示	9
-3.1 演示	9
-4 跳转分页使用步骤	10
-4.1 步骤1.JSP引用自定义标签	10
-4.2 步骤2.JSP使用自定义标签	10
-4.2.1 精简参数写法	10
-4.2.2 完整参数写法	10
-5 feilongDisplay:pager标签参数说明	11
-5.1 Required Parameters:	11
-5.2 Optional Parameters:	11
-6 自定义velocity pager分页模板	13
-6.1 PagerVMParam对象	13
-6.2 i18nMap对象 (国际化使用的文案)	15
-7 Ajax分页使用步骤	16
-7.1 步骤1 JS发送ajax分页请求	16
-7.2 步骤2 Controller接收请求并处理	16
-7.3 步骤3 解析ajax返回结果	17
-7.4 原理解析	18
-7.5 步骤4 点击页码,取到分页码值发送新的Ajax请求	18
-7.6 关于自定义ajax velocity/pdp-pager-for-comment.vm 分页模板	19
-8 附录	21
-8.1 内置皮肤样式说明	21
-8.2 默认的feilong-default-pager.vm代码	23
-8.3 messages/feilong-pager.properties	26
-
- 
-1 文档说明
-1.1 概述
+##1.1 概述
 分页功能是商城乃至整个互联网应用最常用的功能之一,好的分页标签或者方案可以大大缩短工程师的开发时间，提高生产力.
-1.2 阅读对象
+
+##1.2 阅读对象
 面向具有一定的网站开发能力，了解 JAVA、JSP 等开发语言的网站开发、维护和管理人员
-1.3 专业术语
+
+##1.3 专业术语
 术语	解释
 taglib	自定义标签
 pager	分页
@@ -82,44 +24,50 @@ I18n	来源是英文单词 internationalization的首末字符i和n，18为中�
 ajax	即“Asynchronous Javascript And XML”（异步JavaScript和XML），是指一种创建交互式网页应用的网页开发技术
 
  
-2 特性介绍
-2.1 支持皮肤切换
+#2 特性介绍
+
+##2.1 支持皮肤切换
 内置26种皮肤 (需要引入feilong-pager.css),
 如果您的网站有自己特殊的样式，可以重新修改vm模板结构或者按照皮肤结构自定义css特殊的皮肤(建议选择后者)
 内置皮肤样式参见附录部分 
-2.2 支持自定义velocity分页模版
+
+##2.2 支持自定义velocity分页模版
  见自定义vm部分
-2.3 自动识别是否是forwoad 页面连接
  
-2.4 分页页码,当前页码永远居中
+##2.3 自动识别是否是forwoad 页面连接
+ 
+##2.4 分页页码,当前页码永远居中
  
 
-2.5 分页页码支持根据页码数字自动显示分页码个数
+##2.5 分页页码支持根据页码数字自动显示分页码个数
 见参数说明里面的 maxIndexPages参数
-2.6 支持国际化
+
+##2.6 支持国际化
 since (1.0.5 new feature)
-2.7 内置文本框页码输入快速跳转
+
+##2.7 内置文本框页码输入快速跳转
 since (1.0.5 new feature)
 
 如可实现以下功能:
 
  
-2.8 支持类似于淘宝最大分页码100 这样的控制
+##2.8 支持类似于淘宝最大分页码100 这样的控制
 如 可实现以下功能:
 
  
 
 见参数 maxShowPageNo (1.0.5 new feature)
-2.9 经过大型项目检验,通用严格的安全扫描测试
+
+##2.9 经过大型项目检验,通用严格的安全扫描测试
 Esprit,Nike,Underarmour,blanja等大型项目都有使用该标签,并通过严格的安全扫描测试
 
-2.10 支持ajax分页
+##2.10 支持ajax分页
 since (1.4.0 new feature)
 
  
-3 演示
+#3 演示
  
-3.1 演示
+##3.1 演示
  示例: 
 当前页面路径
 
@@ -129,16 +77,17 @@ http://127.0.0.1:8088/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
 带皮肤的页面效果:
  
  
-4 跳转分页使用步骤
+#4 跳转分页使用步骤
  
-4.1 步骤1.JSP引用自定义标签
+##4.1 步骤1.JSP引用自定义标签
 
 ```XML
 <%@ taglib prefix="feilongDisplay" uri="http://java.feilong.com/tags-display"%>
 ```
 
-4.2 步骤2.JSP使用自定义标签
-4.2.1 精简参数写法
+##4.2 步骤2.JSP使用自定义标签
+
+###4.2.1 精简参数写法
 
 ```XML
 <feilongDisplay:pager  count="${pagination.count}"/>
@@ -146,7 +95,7 @@ http://127.0.0.1:8088/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
 
 此时其余参数缺省,均使用默认值
  
-4.2.2 完整参数写法
+###4.2.2 完整参数写法
 
 ```XML
 <feilongDisplay:pager count="${pagination.count}" 
@@ -162,12 +111,13 @@ pagerHtmlAttributeName="feilongPagerHtml1" />
 每个参数的含义,请参见下面参数表格部分
  
  
-5 feilongDisplay:pager标签参数说明
-5.1 Required Parameters:
+#5 feilongDisplay:pager标签参数说明
+
+##5.1 Required Parameters:
 参数	说明	类型	Since	默认	是否支持动态参数
 count	数据总数	Integer	1.0	-	true
  
-5.2 Optional Parameters:
+##5.2 Optional Parameters:
 参数	说明	类型	Since	默认值	是否支持动态参数
 pageSize	每一页显示多少个数据	Integer	1.0	20	true
 vmPath	分页解析的vm模版	String	1.0	velocity/feilong-default-pager.vm	true
@@ -200,14 +150,14 @@ maxShowPageNo	最多显示页数,(-1或者不设置,默认显示所有页数)
  
  
  
-6 自定义velocity pager分页模板
+#6 自定义velocity pager分页模板
 
 默认的velocity\feilong-default-pager.vm ,很大程度上已经包含了大部分需求功能，但是可能实际项目中有特殊的需求，因此可以使用自定义pager vm 模板
 
 
 在Pager vm 模板中可以使用的参数有 6.1 PagerVMParam对象 以及 6.2 i18nMap对象 (国际化使用的文案)
  
-6.1 PagerVMParam对象
+##6.1 PagerVMParam对象
 变量名称	说明	类型	since	示例数据
 totalCount	数据总数	int	1.0	1024
 skin	设定的皮肤	String	1.0	digg
@@ -234,13 +184,13 @@ pagerUrlTemplate	分页链接模板	PagerUrlTemplate	1.0.6	"pagerUrlTemplate":  
 },
 
  
-6.2 i18nMap对象 (国际化使用的文案)
+##6.2 i18nMap对象 (国际化使用的文案)
 将messages/feilong-pager.properties配置文件的key和value转成了i18nMap对象，可以在vm模板中直接使用配置文件中的参数
 
 示例参见 8.3.messages/feilong-pager.properties
  
-7 Ajax分页使用步骤
-7.1 步骤1 JS发送ajax分页请求
+#7 Ajax分页使用步骤
+##7.1 步骤1 JS发送ajax分页请求
 
 ```XML
 function loadPageData(pageNo) {
@@ -267,7 +217,7 @@ $("#commentPager").html(pagerAndContent.content);
 ```
 
 
-7.2 步骤2 Controller接收请求并处理
+##7.2 步骤2 Controller接收请求并处理
 
 ```XML
 @ResponseBody
@@ -307,7 +257,7 @@ $("#commentPager").html(pagerAndContent.content);
 
 上面方法中,关键参数是  PagerType.NO_REDIRECT,标识渲染出来的html代码不需要跳转
 
-7.3 步骤3 解析ajax返回结果
+##7.3 步骤3 解析ajax返回结果
 拿到ajax 返回结果后, 你可以使用 
 
     
@@ -318,14 +268,14 @@ $("#commentPager").html(pagerAndContent.content);
 将分页结果内容渲染到某div 或者p标签容器内
 
  
-7.4 原理解析
+##7.4 原理解析
 当PagerType 参数类型设置为  PagerType.NO_REDIRECT ,解析出来的分页的链接将使用 " javascript:void(0); " 替代
 
 下面是渲染出来的html
 
   
 
-7.5 步骤4 点击页码,取到分页码值发送新的Ajax请求
+##7.5 步骤4 点击页码,取到分页码值发送新的Ajax请求
 当点击分页码,需要取到分页码的数值,发送新的ajax请求到controller, 可以在上面的原理图中看出,每个非当前页码上的a标签均有一个pageNoValue自定义属性,因此,你可以使用下面的方式取到该值,并发送新页码ajax请求:
 
 ```XML
@@ -334,7 +284,7 @@ $("#commentPager a:not(.btn-disabled)").live("click", function() {
 });
 ```
   
-7.6 关于自定义ajax velocity/pdp-pager-for-comment.vm 分页模板
+##7.6 关于自定义ajax velocity/pdp-pager-for-comment.vm 分页模板
 
 ```XML
 
@@ -385,8 +335,9 @@ $("#commentPager a:not(.btn-disabled)").live("click", function() {
 #end
 ```
  
-8 附录
-8.1 内置皮肤样式说明
+#8 附录
+
+##8.1 内置皮肤样式说明
 如:
 
 ```XML
@@ -403,7 +354,7 @@ div.digg span.disabled         {border:1px solid #999;padding:2px 5px;margin:2px
 下图是内置皮肤 默认样式,您可以指定皮肤名字使用
  
  
-8.2 默认的feilong-default-pager.vm代码
+##8.2 默认的feilong-default-pager.vm代码
 
 ```XML
 #**
@@ -496,5 +447,5 @@ div.digg span.disabled         {border:1px solid #999;padding:2px 5px;margin:2px
 ```
 
 
-8.3 messages/feilong-pager.properties
+##8.3 messages/feilong-pager.properties
  
