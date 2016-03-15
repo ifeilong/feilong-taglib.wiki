@@ -7,16 +7,16 @@
 面向具有一定的网站开发能力，了解 JAVA、JSP 等开发语言的网站开发、维护和管理人员
 
 ##1.3 专业术语
-术语	解释
-taglib	自定义标签
-pager	分页
-velocity	来自apache基金会的一个基于java的模板引擎(template engine),参见 http://velocity.apache.org/
 
-Jsp	全名为Java Server Pages，是由Sun Microsystems公司倡导、许多公司参与一起建立的一种动态网页技术标准,参见 jsp index
-
-properties	properties文件是java中的一种配置文件，主要用于表达配置信息，文件类型为*.properties，格式为文本文件，文件的内容是格式是"键=值"的格式
-I18n	来源是英文单词 internationalization的首末字符i和n，18为中间的字符数）是“国际化”的简称.
-ajax	即“Asynchronous Javascript And XML”（异步JavaScript和XML），是指一种创建交互式网页应用的网页开发技术
+术语	|解释
+:---- | :---------
+taglib|	自定义标签
+pager	|分页
+velocity|	来自apache基金会的一个基于java的模板引擎(template engine),参见 http://velocity.apache.org/
+Jsp	|全名为Java Server Pages，是由Sun Microsystems公司倡导、许多公司参与一起建立的一种动态网页技术标准,参见 jsp index
+properties|	properties文件是java中的一种配置文件，主要用于表达配置信息，文件类型为*.properties，格式为文本文件，文件的内容是格式是"键=值"的格式
+I18n|	来源是英文单词 internationalization的首末字符i和n，18为中间的字符数）是“国际化”的简称.
+ajax	|即“Asynchronous Javascript And XML”（异步JavaScript和XML），是指一种创建交互式网页应用的网页开发技术
 
  
 #2 特性介绍
@@ -109,8 +109,9 @@ pagerHtmlAttributeName="feilongPagerHtml1" />
 #5 feilongDisplay:pager标签参数说明
 
 ##5.1 Required Parameters:
-参数	说明	类型	Since	默认	是否支持动态参数
-count	数据总数	Integer	1.0	-	true
+参数	|说明	|类型	|Since	|默认值	|是否支持动态参数
+:---- | :---------|:---- | :---------| :---------| :---------
+count	|数据总数	|Integer	|1.0	|-	|true
  
 ##5.2 Optional Parameters:
 
