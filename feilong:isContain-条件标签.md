@@ -12,7 +12,9 @@ value	任意类型的值,最终toString 判断比较	true	 无	 true
 
 1.jsp 顶端 申明引用
 
+```XML
 <%@ taglib prefix="feilong" uri="http://java.feilong.com/tags-common"%>
+```
 
 2.代码编写  
 
@@ -23,6 +25,7 @@ value	任意类型的值,最终toString 判断比较	true	 无	 true
 
 使用c标签代码:
 
+```XML
 <c:set var="isLimited" value="false" />
 <c:forEach items="${pagination.items }" var="skuFromSolrCommand">
 .....
@@ -37,15 +40,18 @@ value	任意类型的值,最终toString 判断比较	true	 无	 true
 	</c:forEach> 
 	.......
 </c:forEach> 
+```
 
 
 换成使用feilong:isContain 标签代码
 
+```XML
 <feilong:isContain collection="${skuFromSolrCommand.labels }" value="limited" >		
 	<div class="icon_limitsale">
 		<em>限量发售</em>
 	</div>
-</feilong:isContain> 
+</feilong:isContain>
+```
 
 可以看出来,使用feilong:isContain 代码比较简洁易懂
 
