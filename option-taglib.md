@@ -5,7 +5,7 @@
 参数	|说明	|是否必须required	|默认	|是否支持动态参数
 :---- | :---------|:---- | :---------| :---------
 baseName	|配置文件的路径,如果在i18n文件下面有 edu-en.properties那么baseName就是去掉后缀,并且去掉语言的值:i18n/edu|true	|无	|true
-locale	|国际化当前语言,如果不传,那么使用默认的 {@link Locale#getDefault()}	|false	 |Locale#getDefault()	|true
+locale	|国际化当前语言	|false	 |Locale#getDefault()	|true
 selectedKey	|选中的key,可以不传,那么没有option会是选中状态,如果设置了,那么对应的key option的状态是 选中	|false	|无	|true	
 
 
