@@ -4,13 +4,15 @@
 
 ```XML
 
-		<!--用于 com.feilong.taglib.display.barcode.BarcodeTag -->
-		<dependency>
-			<groupId>com.feilong.platform.tools</groupId>
-			<artifactId>feilong-tools-barcode</artifactId>
-			<version>${version.feilong-platform}</version>
-		</dependency>
-``` 
+	<!--用于 com.feilong.taglib.display.barcode.BarcodeTag -->
+	<dependency>
+		<groupId>com.feilong.platform.tools</groupId>
+		<artifactId>feilong-tools-barcode</artifactId>
+		<version>${version.feilong-platform}</version>
+	</dependency>
+
+```
+
 
 自定义标签参数说明:( feilongDisplay:barcode)
 
@@ -28,7 +30,9 @@ height	|Barcode 高度	|false	 |300	 |true
 ##1.jsp 顶端 申明引用
 
 ```XML
-<%@ taglib prefix="feilongDisplay" uri="http://java.feilong.com/tags-display"%>
+
+	<%@ taglib prefix="feilongDisplay" uri="http://java.feilong.com/tags-display"%>
+
 ```
 
 ##2.代码编写  
