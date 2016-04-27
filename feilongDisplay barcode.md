@@ -1,6 +1,11 @@
 用来在页面生成二维码
 
-注意,如果需要使用 需要在POM.xml自行引用 jar 依赖
+
+## 1.准备
+
+### 1.1加入jar 
+
+如果需要使用 需要在POM.xml自行引用 jar 依赖
 
 ```XML
 
@@ -13,7 +18,7 @@
 
 ```
 
-然后 在web.xml 加入 
+### 1.2 然后 在web.xml 加入 
 
 ```XML
 
@@ -30,7 +35,7 @@
 ```
 
 
-自定义标签参数说明:( feilongDisplay:barcode)
+## 2.自定义标签参数说明:( feilongDisplay:barcode)
 
 
 参数	|说明	|是否必须required	|默认	|是否支持动态参数
@@ -43,7 +48,7 @@ height	|Barcode 高度	|false	 |300	 |true
  
 示例:
 
-##1.jsp 顶端 申明引用
+## 3.jsp 顶端 申明引用
 
 ```XML
 
@@ -51,17 +56,19 @@ height	|Barcode 高度	|false	 |300	 |true
 
 ```
 
-##2.代码编写  
+## 4.代码编写  
 
 ```XML
-<div>呵呵呵呵</div>
-<feilongDisplay:barcode barcodeId="test" height="180" width="180" />
-<div>哈哈哈哈</div>
 
-
-<div>begin baidu test</div>
-<feilongDisplay:barcode barcodeId="testBaidu" height="180" width="180" contents="http://www.baidu.com" />
-<div>end baidu test</div>
+	<div>呵呵呵呵</div>
+	<feilongDisplay:barcode barcodeId="test" height="180" width="180" />
+	<div>哈哈哈哈</div>
+	
+	
+	<div>begin baidu test</div>
+	<feilongDisplay:barcode barcodeId="testBaidu" height="180" width="180" contents="http://www.baidu.com" />
+	<div>end baidu test</div>
+	
 ```
 
 效果图:
