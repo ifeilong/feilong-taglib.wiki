@@ -13,6 +13,22 @@
 
 ```
 
+然后 在web.xml 加入 
+
+```XML
+
+	<!-- barcode -->
+	<servlet>
+		<servlet-name>feilong-barcode</servlet-name>
+		<servlet-class>com.feilong.taglib.display.barcode.BarcodeServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>feilong-barcode</servlet-name>
+		<url-pattern>/feilongbarcode</url-pattern>
+	</servlet-mapping>
+	
+```
+
 
 自定义标签参数说明:( feilongDisplay:barcode)
 
