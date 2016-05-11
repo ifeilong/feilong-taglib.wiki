@@ -1,37 +1,20 @@
 HTTP Concat
-http concat (cssjs合并及version控制) taglib篇 v1.5.0
 
-
-目录
-1 描述(Description):	3
-2 参数(Parameters):	5
-3 关于block 块:	7
-3.1 示例:	7
-3.2 要典:	8
-4 配置文件:	9
-4.1 关于配置文件区分多环境	9
-4.2 文件内容:	11
-4.3 合并开关	12
-4.4 规范js/css输出	13
-5 最佳实践	14
-5.1 数量过多,报错	14
-5.2 css合并最佳实践	15
-5.3 kindeditor js合并出错	16
-
-
+jsp版本的 "css/js合并以及版本控制"的标签 
  
 # 1 描述(Description):
- HttpConcatTag一个jsp版本的 "css/js合并以及版本控制"的自定义标签 
+HttpConcatTag一个jsp版本的 "css/js合并以及版本控制"的自定义标签 
+
 她能
-a.	生成的js/css链接,支持js/css http concat形式,可以很好的和tengine/apache mod_concat 协调工作
+
+1.  生成的js/css链接,支持js/css http concat形式,可以很好的和tengine/apache mod_concat 协调工作
 遵循Yahoo!前端优化准则第一条：减少HTTP请求发送次数
  		如果开启 合并开关(见附录1),生成的连接,
 •	以两个问号(??)激活combo
 •	多文件之间用半角逗号(,)分开
 •	用一个?来便是时间戳
-b.	支持版本控制
-c.	简化js,css写法,统一js/css输出的格式,避免手写出错,或者不符合html规范
- 
+2.  支持版本控制
+3.  简化js,css写法,统一js/css输出的格式,避免手写出错,或者不符合html规范
  
 示例1:
 
@@ -44,6 +27,7 @@ js/payment/order.css
 
  
 渲染结果:
+
 ```XML
 <link rel="stylesheet" type="text/css" media="screen" href="??js/payment/memberAddress.css,js/payment/order.css?20140514" />
 ```
@@ -62,6 +46,7 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
  
  
 # 3 关于block 块:
+
 ## 3.1 示例: 
 
 ```XML
@@ -85,6 +70,7 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 ```
 
 ## 3.2 要典: 
+
 1.	每行一个css/js元素
 2.	block里面的元素要一致,暂不支持css和js混写
 3.	每行开头结尾可以有空格 tab,程序会自动去除
