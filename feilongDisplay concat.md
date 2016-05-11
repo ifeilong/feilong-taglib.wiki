@@ -3,6 +3,7 @@ HTTP Concat
 jsp版本的 "css/js合并以及版本控制"的标签 
  
 # 1 描述(Description):
+
 HttpConcatTag一个jsp版本的 "css/js合并以及版本控制"的自定义标签 
 
 她能
@@ -84,7 +85,7 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 
 # 4 配置文件:
 
-文件路径 默认读取config/httpconcat.properties
+文件路径默认读取config/httpconcat.properties
 
 ![文件路径 默认读取config/httpconcat.properties](image/concat/1.png "文件路径 默认读取config/httpconcat.properties")
 
@@ -94,7 +95,7 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
  
 ![文件存放方式可能是以下情况](image/concat/2.png "文件存放方式可能是以下情况")
 
-该情况下, 需要在maven install期间,使用插件将文件自动移动到 config目录下面
+该情况下,需要在maven install期间,使用插件将文件自动移动到 config目录下面
 参见代码片段:
 
 ![参见代码片段](image/concat/3.png "参见代码片段")
@@ -128,12 +129,12 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 
 ## 4.3 合并开关
 
-httpconcatSupport 用来全局控制 是否使用 http concat
-开发环境或者没有tengine/ apache mod_concat 等环境的可以把这个参数设置为false, 这样生成的均为原生的 css 或者js 链接
+httpconcatSupport用来全局控制 是否使用 http concat
+开发环境或者没有tengine/apache mod_concat等环境的可以把这个参数设置为false,这样生成的均为原生的css或者js链接
 
 ## 4.4 规范js/css输出
 
- 在没有使用 concat标签的时候,大家都是手写链接,比如
+在没有使用 concat标签的时候,大家都是手写链接,比如
  
 ![会出现写法不统一](image/concat/4.png "会出现写法不统一")
 
@@ -145,8 +146,8 @@ httpconcatSupport 用来全局控制 是否使用 http concat
  
 等等不一而足
  
-concat 使用统一的配置模板, 详见 配置文件部分,生成的链接 统一整齐
-如果是mobile项目, 可以自定义模板,以便支持手持等设备
+concat使用统一的配置模板,详见配置文件部分,生成的链接 统一整齐
+如果是mobile项目,可以自定义模板,以便支持手持等设备
 
 # 5 最佳实践
 
@@ -160,11 +161,11 @@ http://s.mp2.com/??static/public/js/jquery.jqzoom-core.js,static/public/js/jquer
 
 ![提示 400 Bad request](image/concat/6.png "提示 400 Bad request")
  
-原因:   tengine 默认文件连接最大值 是 10
+原因:tengine 默认文件连接最大值 是 10
  
 可以通过配置  concat_max_files 来更改 
 
-默认: concat_max_files 10
+默认:concat_max_files 10
 
 上下文: http, server, location
 
@@ -188,13 +189,13 @@ managementsystem/css/op.css
 </feilongDisplay:httpConcat>
 ```		
 
-建议只合并同目录的css, 不同目录的css不建议合并
+建议只合并同目录的css,不同目录的css不建议合并
 避免合并带来的相对路径图片样式问题
  
  
 ## 5.3 kindeditor js合并出错
 
-有些插件不能参与js 合并,比如原代码
+有些插件不能参与js合并,比如原代码
 
 ![原代码](image/concat/7.png "原代码")
  
@@ -210,11 +211,10 @@ managementsystem/css/op.css
 
 ![会自动加载两个css](image/concat/10.png "会自动加载两个css")
  
-因此 富文本编辑器 这样的插件,不要参与合并,单独起来
-更改成 
+因此富文本编辑器这样的插件,不要参与合并,单独起来,更改成 
 
 ![不要参与合并,单独起来](image/concat/11.png "不要参与合并,单独起来")
  
-两个文件单独引用,合并引用会仍然会加载不了css,kindeditor语言包依赖于 kindeditor.js ,由于可能自定义的js会操作kindeditor对象, 尽量将kindeditor依赖引用在前
+两个文件单独引用,合并引用会仍然会加载不了css,kindeditor语言包依赖于kindeditor.js,由于可能自定义的js会操作kindeditor对象,尽量将kindeditor依赖引用在前
 
 这么一来也可以看出,不管是css还是js尽量按照同目录合并,不同目录不合并的原则,可以减少很多麻烦
