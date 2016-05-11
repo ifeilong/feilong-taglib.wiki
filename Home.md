@@ -8,8 +8,8 @@ feilong-taglib 自定义标签
 
 taglib	|说明	
 :---- | :---------
-[isContain-taglib](https://github.com/venusdrogon/feilong-taglib/wiki/isContain-taglib "isContain-taglib") 	|判断一个值,是否在一个集合(或者可以被转成Iterator)当中
-[isInTime-taglib](https://github.com/venusdrogon/feilong-taglib/wiki/isInTime-taglib "isInTime-taglib") 	|判断一个日期(date),是否在一个时间区间内(beginDate,endDate)
+[isContain](https://github.com/venusdrogon/feilong-taglib/wiki/isContain-taglib "isContain") 	|判断一个值,是否在一个集合(或者可以被转成Iterator)当中
+[isInTime](https://github.com/venusdrogon/feilong-taglib/wiki/isInTime-taglib "isInTime") 	|判断一个日期(date),是否在一个时间区间内(beginDate,endDate)
 
 
 ## Display 
