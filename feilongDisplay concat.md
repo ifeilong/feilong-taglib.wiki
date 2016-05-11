@@ -8,17 +8,18 @@ HttpConcatTag一个jsp版本的 "css/js合并以及版本控制"的自定义标�
 她能
 
 1.  生成的js/css链接,支持js/css http concat形式,可以很好的和tengine/apache mod_concat 协调工作
-```XML
-遵循Yahoo!前端优化准则第一条：减少HTTP请求发送次数
- 	如果开启 合并开关(见附录1),生成的连接,
-•	以两个问号(??)激活combo
-•	多文件之间用半角逗号(,)分开
-•	用一个?来便是时间戳
-```
+	```XML
+	遵循Yahoo!前端优化准则第一条：减少HTTP请求发送次数
+	 	如果开启 合并开关(见附录1),生成的连接,
+	•	以两个问号(??)激活combo
+	•	多文件之间用半角逗号(,)分开
+	•	用一个?来便是时间戳
+	```
 2.  支持版本控制
 3.  简化js,css写法,统一js/css输出的格式,避免手写出错,或者不符合html规范
- 
-示例1:
+
+
+## 示例1:
 
 ```XML
 <feilongDisplay:httpConcat type="css" version="${version_js}">
