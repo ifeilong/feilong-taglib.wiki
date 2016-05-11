@@ -200,16 +200,26 @@ managementsystem/css/op.css
  
 ## 5.3 kindeditor js合并出错
 有些插件不能参与js 合并,比如原代码
+
+![原代码](image/concat/7.png "原代码")
  
 但是测试环境,tengine下,富文本编辑器出不来
+
+![富文本编辑器出不来](image/concat/8.png "富文本编辑器出不来")
  
 路径里面会自动增加 一个default.css
 
+![路径里面会自动增加 一个default.css](image/concat/9.png "路径里面会自动增加 一个default.css")
+
  
 看了下 kindeditor-all.js,js记载的时候 会自动加载两个css
+
+![会自动加载两个css](image/concat/10.png "会自动加载两个css")
  
-因此 富文本编辑器 这样的插件,不要参与 合并,单独起来
+因此 富文本编辑器 这样的插件,不要参与合并,单独起来
 更改成 
+
+![不要参与合并,单独起来](image/concat/11.png "不要参与合并,单独起来")
  
 两个文件单独引用,合并引用会仍然会加载不了css,kindeditor语言包依赖于 kindeditor.js ,由于可能自定义的js会操作kindeditor对象, 尽量将kindeditor依赖引用在前
 
