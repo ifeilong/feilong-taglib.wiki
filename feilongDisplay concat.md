@@ -8,13 +8,13 @@ HttpConcatTag一个jsp版本的 "css/js合并以及版本控制"的自定义标�
 她能
 
 1.  生成的js/css链接,支持js/css http concat形式,可以很好的和tengine/apache mod_concat 协调工作
-	```XML
-	遵循Yahoo!前端优化准则第一条：减少HTTP请求发送次数
-	 	如果开启 合并开关(见附录1),生成的连接,
-	•	以两个问号(??)激活combo
-	•	多文件之间用半角逗号(,)分开
-	•	用一个?来便是时间戳
-	```
+```XML
+遵循Yahoo!前端优化准则第一条：减少HTTP请求发送次数
+ 	如果开启 合并开关(见附录1),生成的连接,
+•	以两个问号(??)激活combo
+•	多文件之间用半角逗号(,)分开
+•	用一个?来便是时间戳
+```
 2.  支持版本控制
 3.  简化js,css写法,统一js/css输出的格式,避免手写出错,或者不符合html规范
 
@@ -81,14 +81,14 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 8.	可以写注释,但只支持JSP 的注释格式 <%--xxx --%>,不可使用HTML注释 <!---->
 
  关于JSP注释,详见:http://roseindia.net/jsp/simple-jsp-example/comment.shtml
- 
+
 # 4 配置文件:
+
 文件路径 默认读取config/httpconcat.properties
 
 ![文件路径 默认读取config/httpconcat.properties](image/concat/1.png "文件路径 默认读取config/httpconcat.properties")
- 
- 
- 
+
+
 ## 4.1 关于配置文件区分多环境
 项目区分多环境是大部分项目的共有特征, 文件存放方式可能是以下情况
  
@@ -99,7 +99,6 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 
 ![参见代码片段](image/concat/3.png "参见代码片段")
 
-  
 ## 4.2 文件内容:
 
 ```XML
@@ -127,15 +126,14 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 
 ```
 
- 
 ## 4.3 合并开关
- httpconcatSupport 用来全局控制 是否使用 http concat
+
+httpconcatSupport 用来全局控制 是否使用 http concat
 开发环境或者没有tengine/ apache mod_concat 等环境的可以把这个参数设置为false, 这样生成的均为原生的 css 或者js 链接
- 
- 
+
 ## 4.4 规范js/css输出
 
- 在没有使用 concat标签的时候, 大家都是手写链接,比如
+ 在没有使用 concat标签的时候,大家都是手写链接,比如
  
 ![会出现写法不统一](image/concat/4.png "会出现写法不统一")
 
@@ -149,8 +147,7 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
  
 concat 使用统一的配置模板, 详见 配置文件部分,生成的链接 统一整齐
 如果是mobile项目, 可以自定义模板,以便支持手持等设备
- 
- 
+
 # 5 最佳实践
 
 ## 5.1 数量过多,报错
@@ -196,6 +193,7 @@ managementsystem/css/op.css
  
  
 ## 5.3 kindeditor js合并出错
+
 有些插件不能参与js 合并,比如原代码
 
 ![原代码](image/concat/7.png "原代码")
@@ -207,7 +205,6 @@ managementsystem/css/op.css
 路径里面会自动增加 一个default.css
 
 ![路径里面会自动增加 一个default.css](image/concat/9.png "路径里面会自动增加 一个default.css")
-
  
 看了下 kindeditor-all.js,js记载的时候 会自动加载两个css
 
