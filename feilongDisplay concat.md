@@ -98,15 +98,20 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
  
 # 4 配置文件:
 文件路径 默认读取config/httpconcat.properties
+
+![文件路径 默认读取config/httpconcat.properties](image/concat/1.png "文件路径 默认读取config/httpconcat.properties")
  
  
  
 ## 4.1 关于配置文件区分多环境
 项目区分多环境是大部分项目的共有特征, 文件存放方式可能是以下情况
  
+![文件存放方式可能是以下情况](image/concat/2.png "文件存放方式可能是以下情况")
 
 该情况下, 需要在maven install期间,使用插件将文件自动移动到 config目录下面
 参见代码片段:
+
+![参见代码片段](image/concat/3.png "参见代码片段")
 
   
 ## 4.2 文件内容:
@@ -143,13 +148,16 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
  
  
 ## 4.4 规范js/css输出
+
  在没有使用 concat标签的时候, 大家都是手写链接,比如
  
- 
+![会出现写法不统一](image/concat/4.png "会出现写法不统一")
+
 会出现写法不统一, 比如有人不写 type="text/css", 有人script标签关闭,使用 xxxx.js"/>
+
 有人多写了</script>
  
- 
+![有人多写了</script>](image/concat/5.png "有人多写了</script>")
  
 等等不一而足
  
@@ -158,41 +166,44 @@ concat 使用统一的配置模板, 详见 配置文件部分,生成的链接 �
  
  
 # 5 最佳实践
+
 ## 5.1 数量过多,报错
  
 ```XML
-	http://s.mp2.com/??static/public/js/jquery.jqzoom-core.js,static/public/js/jquery.json-2.4.js,static/marketplace/js/item/memberFavorite.js,static/marketplace/js/buyNow/addShoppingCart.js,static/marketplace/messages/messageDetail_en_US.js,static/marketplace/js/item/itemPDPDetail.js,static/marketplace/js/item/itemPDPDetail_subData.js,static/marketplace/js/item/itemPDPDetail_paging.js,static/public/js/cascading/jquery.cascading.data.js,static/public/js/cascading/jquery.cascading.js,static/marketplace/js/item/youMayLikeItemForPDP.js,static/livechat/js/livechat.js,static/trade/js/tradeFeedbacks/rating.js,static/public/components/faceBook/faceBookInit.js,static/member/messages/message_dialogSignIn_en_US.js?16b3adc77c0d3e9df617d3178fe43445
+http://s.mp2.com/??static/public/js/jquery.jqzoom-core.js,static/public/js/jquery.json-2.4.js,static/marketplace/js/item/memberFavorite.js,static/marketplace/js/buyNow/addShoppingCart.js,static/marketplace/messages/messageDetail_en_US.js,static/marketplace/js/item/itemPDPDetail.js,static/marketplace/js/item/itemPDPDetail_subData.js,static/marketplace/js/item/itemPDPDetail_paging.js,static/public/js/cascading/jquery.cascading.data.js,static/public/js/cascading/jquery.cascading.js,static/marketplace/js/item/youMayLikeItemForPDP.js,static/livechat/js/livechat.js,static/trade/js/tradeFeedbacks/rating.js,static/public/components/faceBook/faceBookInit.js,static/member/messages/message_dialogSignIn_en_US.js?16b3adc77c0d3e9df617d3178fe43445
 ```
 
 提示 400 Bad request
+
+![提示 400 Bad request](image/concat/6.png "提示 400 Bad request")
  
-原因:   tengine 默认文件连接最大值 是 10 
+原因:   tengine 默认文件连接最大值 是 10
+ 
 可以通过配置  concat_max_files 来更改 
+
 默认: concat_max_files 10
+
 上下文: http, server, location
+
 定义最大能接受的文件数量。 
-由此也可以看出, 在文件数量上,如果文件多,尽量分成两个或者多个链接,
-也不建议一个页面上有过多的js 
+
+由此也可以看出,在文件数量上,如果文件多,尽量分成两个或者多个链接,也不建议一个页面上有过多的js 
 
 ## 5.2 css合并最佳实践
 
 ```XML
-	<feilongDisplay:httpConcat type="css" domain="${staticbase}/" version="${version_css}" root="/static/public/css"">
-	default.css
-	font.css
-	loxia_table.css
-
-	</feilongDisplay:httpConcat>
+<feilongDisplay:httpConcat type="css" domain="${staticbase}/" version="${version_css}" root="/static/public/css"">
+default.css
+font.css
+loxia_table.css
+</feilongDisplay:httpConcat>
 ```		
-
 
 ```XML
-		<feilongDisplay:httpConcat type="css" domain="${staticbase}/" version="${version_css}" root="/static/ "">
+<feilongDisplay:httpConcat type="css" domain="${staticbase}/" version="${version_css}" root="/static/ "">
 managementsystem/css/op.css
-
-		</feilongDisplay:httpConcat>
+</feilongDisplay:httpConcat>
 ```		
-
 
 建议只合并同目录的css, 不同目录的css不建议合并
 避免合并带来的相对路径图片样式问题
