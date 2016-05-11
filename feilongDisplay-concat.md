@@ -23,7 +23,7 @@ HttpConcatTag一个jsp版本的 "css/js合并以及版本控制"的自定义标�
 ## 示例1:
 
 ```XML
-<feilongDisplay:httpConcat type="css" version="${version_js}">
+<feilongDisplay:httpConcat type="css" version="${version_css}">
 js/payment/memberAddress.css
 js/payment/order.css
 </feilongDisplay:httpConcat>
