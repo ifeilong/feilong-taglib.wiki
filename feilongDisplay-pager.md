@@ -213,6 +213,65 @@ function loadPageData(pageNo) {
 
 
 ```JAVA
+    private Pager<CommentViewCommand> getPager(Long itemId,HttpServletRequest request){
+        Page page = constructPage(request);
+
+        Sort[] sorts = Sort.parse("tpir.create_time desc");
+        Pagination<RateCommand> rateCommandPagination = sdkItemManager.findItemRateListByItemId(page, itemId, sorts);
+
+        if (Validator.isNullOrEmpty(rateCommandPagination) || Validator.isNullOrEmpty(rateCommandPagination.getItems())) {
+            LOGGER.info("when itemId:[{}],rateCommandPagination isNullOrEmpty or isNullOrEmpty(rateCommandPagination.getItems()) ", itemId);
+            return null;
+        }
+
+        if (LOGGER.isDebugEnabled()) {
+            LOGGER.debug("rateCommandPagination:{}", JsonUtil.format(rateCommandPagination));
+        }
+        return buildCommentViewCommandPager(request, rateCommandPagination);
+    }
+```
+
+```JAVA
+   /**
+     * Builds the comment view command pager.
+     *
+     * @param request
+     *            the request
+     * @param rateCommandPagination
+     *            the rate command pagination
+     * @return the pager< comment view command>
+     */
+    private Pager<CommentViewCommand> buildCommentViewCommandPager(
+                    HttpServletRequest request,
+                    Pagination<RateCommand> rateCommandPagination){
+
+        List<RateCommand> items = rateCommandPagination.getItems();
+
+        String itemCode = items.get(0).getItemCode();
+
+        //理论上来说,只有 下架或者 上架状态的商品 才会进行load 评论数据
+        ResultAndViewCommand buildWithCache = stdItemBuilder.buildWithCache(itemCode);
+        StdItemViewCommand stdItemViewCommand = (StdItemViewCommand) buildWithCache.getViewCommand();
+        OrderLineSalesPropertyNameAndValueMapResolver orderLineSalesPropertyNameAndValueMapResolver = new OrderLineSalesPropertyNameAndValueMapResolverImpl(
+                        sdkOrderLineManager,
+                        stdItemViewCommand);
+        List<CommentViewCommand> commentViewCommandList = (List<CommentViewCommand>) CollectionUtils
+                        .collect(items, new CommentViewCommandTransformer(orderLineSalesPropertyNameAndValueMapResolver));
+
+        Pager<CommentViewCommand> pager = new Pager<CommentViewCommand>(
+                        getPageNoParam(request),
+                        perPageSize(),
+                        Integer.parseInt("" + rateCommandPagination.getCount()));
+        pager.setItemList(commentViewCommandList);
+
+        if (LOGGER.isDebugEnabled()) {
+            LOGGER.debug(JsonUtil.format(pager));
+        }
+        return pager;
+    }
+```
+
+```JAVA
     /**
      * 获得 pager content.
      *
