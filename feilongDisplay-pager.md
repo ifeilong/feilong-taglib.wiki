@@ -8,15 +8,15 @@
 
 ##1.3 专业术语
 
-术语	|解释
-:---- | :---------
-taglib|	自定义标签
-pager	|分页
-velocity|	来自apache基金会的一个基于java的模板引擎(template engine),参见 http://velocity.apache.org/
-Jsp	|全名为Java Server Pages，是由Sun Microsystems公司倡导、许多公司参与一起建立的一种动态网页技术标准,参见 jsp index
-properties|	properties文件是java中的一种配置文件，主要用于表达配置信息，文件类型为*.properties，格式为文本文件，文件的内容是格式是"键=值"的格式
-I18n|	来源是英文单词 internationalization的首末字符i和n，18为中间的字符数）是“国际化”的简称.
-ajax	|即“Asynchronous Javascript And XML”（异步JavaScript和XML），是指一种创建交互式网页应用的网页开发技术
+术语			|解释
+:---- 		|:---------
+taglib		|自定义标签
+pager		|分页
+velocity	|来自apache基金会的一个基于java的模板引擎(template engine),参见 http://velocity.apache.org/
+Jsp			|全名为Java Server Pages，是由Sun Microsystems公司倡导、许多公司参与一起建立的一种动态网页技术标准,参见 jsp index
+properties	|properties文件是java中的一种配置文件，主要用于表达配置信息，文件类型为*.properties，格式为文本文件，文件的内容是格式是"键=值"的格式
+I18n		|来源是英文单词 internationalization的首末字符i和n，18为中间的字符数）是“国际化”的简称.
+Ajax		|即“Asynchronous Javascript And XML”（异步JavaScript和XML），是指一种创建交互式网页应用的网页开发技术
 
  
 #2 特性介绍
@@ -24,7 +24,7 @@ ajax	|即“Asynchronous Javascript And XML”（异步JavaScript和XML），是
 ##2.1 支持皮肤切换
 内置26种皮肤 (需要引入feilong-pager.css),
 如果您的网站有自己特殊的样式，可以重新修改vm模板结构或者按照皮肤结构自定义css特殊的皮肤(建议选择后者)
-内置皮肤样式参见附录部分 
+内置皮肤样式参见[附录部分](https://github.com/venusdrogon/feilong-taglib/wiki/feilongDisplay-pager#81-%E5%86%85%E7%BD%AE%E7%9A%AE%E8%82%A4%E6%A0%B7%E5%BC%8F%E8%AF%B4%E6%98%8E "8.1 内置皮肤样式说明")  
 
 ##2.2 支持自定义velocity分页模版
  见自定义vm部分
@@ -57,7 +57,7 @@ since (1.0.5 new feature)
 ##2.9 经过大型项目检验,通用严格的安全扫描测试
 Esprit,Nike,Underarmour,blanja等大型项目都有使用该标签,并通过严格的安全扫描测试
 
-##2.10 支持ajax分页
+##2.10 支持Ajax分页
 since (1.4.0 new feature)
 
  
@@ -173,13 +173,13 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
  
 #7 Ajax分页使用步骤
 
-##7.1 步骤1 JS发送ajax分页请求
+##7.1 步骤1 JS发送Ajax分页请求
 
 ```JAVASCRIPT
 
 	function loadPageData(pageNo) {
 	    console.clear();
-	    var url = _contextPath + "/item/commentajax/" + itemId + ".json";
+	    var url = _contextPath + "/item/commentAjax/" + itemId + ".json";
 	    console.log(url);
 	
 	    loxia.asyncXhrPost(url, {
@@ -206,7 +206,7 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 
     @ClientCache(value = TimeInterval.SECONDS_PER_MINUTE * 30)
     @ResponseBody
-    @RequestMapping(value={"/item/commentajax/{itemId}.json"},method=RequestMethod.POST,headers= HEADER_WITH_AJAX_SPRINGMVC)
+    @RequestMapping(value={"/item/commentAjax/{itemId}.json"},method=RequestMethod.POST,headers= HEADER_WITH_AJAX_SPRINGMVC)
     public CommentPagerAndContent doHandler2(@PathVariable("itemId") Long itemId,HttpServletRequest request){
         Pagination<RateCommand> rateCommandPagination = getRateCommandPagination(itemId, request);
         if (Validator.isNullOrEmpty(rateCommandPagination)){
@@ -279,8 +279,8 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 
 上面方法中,关键参数是  `PagerType.NO_REDIRECT`,标识渲染出来的html代码不需要跳转
 
-##7.3 步骤3 解析ajax返回结果
-拿到ajax 返回结果后, 你可以使用 
+##7.3 步骤3 解析Ajax返回结果
+拿到Ajax 返回结果后, 你可以使用 
     
 ```javascript 
    
@@ -299,7 +299,7 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 ![render](image/pager/5.png "render")
 
 ##7.5 步骤4 点击页码,取到分页码值发送新的Ajax请求
-当点击分页码,需要取到分页码的数值,发送新的ajax请求到controller,可以在上面的原理图中看出,每个非当前页码上的a标签均有一个pageNoValue自定义属性,因此,你可以使用下面的方式取到该值,并发送新页码ajax请求:
+当点击分页码,需要取到分页码的数值,发送新的Ajax请求到controller,可以在上面的原理图中看出,每个非当前页码上的A标签均有一个`pageNoValue`自定义属性,因此,你可以使用下面的方式取到该值,发送新页码Ajax请求:
 
 ```javascript
 
@@ -309,7 +309,7 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 	
 ```
   
-##7.6 关于自定义ajax velocity/pdp-pager-for-comment.vm 分页模板
+##7.6 关于自定义Ajax velocity/pdp-pager-for-comment.vm 分页模板
 
 ```JAVA
 
@@ -376,8 +376,9 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 	div.digg span.disabled      {border:1px solid #999;padding:2px 5px;margin:2px;color:#777;}
 ```
 
- 其中 digg是 皮肤名称,你也可以根据这样的层级结构,建个自己的皮肤 
-下图是内置皮肤 默认样式,您可以指定皮肤名字使用
+ 其中 digg是 皮肤名称,你也可以根据这样的层级结构,建个自己的皮肤
+ 
+ 下图是内置皮肤 默认样式,您可以指定皮肤名字使用
 
 ![css](image/pager/6.png "css")
  
