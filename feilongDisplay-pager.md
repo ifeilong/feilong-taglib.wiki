@@ -24,7 +24,7 @@ Ajax		|即“Asynchronous Javascript And XML”（异步JavaScript和XML），�
 ##2.1 支持皮肤切换
 内置26种皮肤 (需要引入feilong-pager.css),
 如果您的网站有自己特殊的样式，可以重新修改vm模板结构或者按照皮肤结构自定义css特殊的皮肤(建议选择后者)
-内置皮肤样式参见[附录部分](https://github.com/venusdrogon/feilong-taglib/wiki/feilongDisplay-pager#81-%E5%86%85%E7%BD%AE%E7%9A%AE%E8%82%A4%E6%A0%B7%E5%BC%8F%E8%AF%B4%E6%98%8E "8.1 内置皮肤样式说明")  
+内置皮肤样式参见[附录部分](https://github.com/venusdrogon/feilong-taglib/wiki/feilongDisplay-pager#user-content-81-内置皮肤样式说明  "8.1 内置皮肤样式说明")  
 
 ##2.2 支持自定义velocity分页模版
  见自定义vm部分
