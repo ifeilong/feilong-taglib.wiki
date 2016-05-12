@@ -168,6 +168,7 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 示例参见 8.3.messages/feilong-pager.properties
  
 #7 Ajax分页使用步骤
+
 ##7.1 步骤1 JS发送ajax分页请求
 
 ```JAVASCRIPT
@@ -180,8 +181,8 @@ function loadPageData(pageNo) {
         "pageNo" : pageNo
     }, {
         success : function(pagerAndContent) {
-            console.log(pagerAndContent);
-$("#commentPager").html(pagerAndContent.content);
+        		console.log(pagerAndContent);
+			$("#commentPager").html(pagerAndContent.content);
 
             //do your logic
         }
@@ -198,8 +199,8 @@ $("#commentPager").html(pagerAndContent.content);
 ##7.2 步骤2 Controller接收请求并处理
 
 ```JAVA
-@ResponseBody
-@RequestMapping(value = { "/item/commentajax/{itemId}.json" },method = RequestMethod.POST,headers = HEADER_WITH_AJAX_SPRINGMVC)
+	@ResponseBody
+	@RequestMapping(value={"/item/commentajax/{itemId}.json"},method=RequestMethod.POST,headers=HEADER_WITH_AJAX_SPRINGMVC)
     public PagerAndContent<CommentViewCommand> doHandler2(@PathVariable("itemId") Long itemId,HttpServletRequest request){
         Pager<CommentViewCommand> pager = getPager(itemId, request);
         if (Validator.isNullOrEmpty(pager)) {
@@ -207,7 +208,7 @@ $("#commentPager").html(pagerAndContent.content);
         }
         String pagerContent = getPagerContent(Integer.parseInt("" + pager.getCount()), request);
         return new PagerAndContent<CommentViewCommand>(pager, pagerContent);
-}
+	}
 ```
 
 
