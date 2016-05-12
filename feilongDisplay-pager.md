@@ -68,7 +68,8 @@ since (1.4.0 new feature)
 当前页面路径
 
 ```XML
-http://127.0.0.1:8088/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88 
+
+	http://127.0.0.1:8088/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88 
 ```
 带皮肤的页面效果:
 
@@ -79,7 +80,8 @@ http://127.0.0.1:8088/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
 ##4.1 步骤1.JSP引用自定义标签
 
 ```XML
-<%@ taglib prefix="feilongDisplay" uri="http://java.feilong.com/tags-display"%>
+
+	<%@ taglib prefix="feilongDisplay" uri="http://java.feilong.com/tags-display"%>
 ```
 
 ##4.2 步骤2.JSP使用自定义标签
@@ -87,7 +89,8 @@ http://127.0.0.1:8088/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
 ###4.2.1 精简参数写法
 
 ```XML
-<feilongDisplay:pager  count="${pagination.count}"/>
+
+	<feilongDisplay:pager  count="${pagination.count}"/>
 ```
 
 此时其余参数缺省,均使用默认值
@@ -95,15 +98,16 @@ http://127.0.0.1:8088/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
 ###4.2.2 完整参数写法
 
 ```XML
-<feilongDisplay:pager count="${pagination.count}" 
-charsetType="utf-8" 
-maxIndexPages="3" 
-pageParamName="page" 
-pageSize="10"
-locale="${requestScope['org.springframework.web.servlet.i18n.CookieLocaleResolver.LOCALE']}" 
-vmPath="velocity/feilong-default-pager.vm" 
-skin="scott"
-pagerHtmlAttributeName="feilongPagerHtml1" />
+
+	<feilongDisplay:pager count="${pagination.count}" 
+	charsetType="utf-8" 
+	maxIndexPages="3" 
+	pageParamName="page" 
+	pageSize="10"
+	locale="${requestScope['org.springframework.web.servlet.i18n.CookieLocaleResolver.LOCALE']}" 
+	vmPath="velocity/feilong-default-pager.vm" 
+	skin="scott"
+	pagerHtmlAttributeName="feilongPagerHtml1" />
 ```
 每个参数的含义,请参见下面参数表格部分
  
@@ -172,32 +176,34 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 ##7.1 步骤1 JS发送ajax分页请求
 
 ```JAVASCRIPT
-function loadPageData(pageNo) {
-    console.clear();
-    var url = _contextPath + "/item/commentajax/" + itemId + ".json";
-    console.log(url);
 
-    loxia.asyncXhrPost(url, {
-        "pageNo" : pageNo
-    }, {
-        success : function(pagerAndContent) {
-        		console.log(pagerAndContent);
-			$("#commentPager").html(pagerAndContent.content);
-
-            //do your logic,maybe use handlebars render result
-        }
-    }, {
-        error : function(data) {
-            console.log(data);
-        }
-    });
-}
+	function loadPageData(pageNo) {
+	    console.clear();
+	    var url = _contextPath + "/item/commentajax/" + itemId + ".json";
+	    console.log(url);
+	
+	    loxia.asyncXhrPost(url, {
+	        "pageNo" : pageNo
+	    }, {
+	        success : function(pagerAndContent) {
+	        		console.log(pagerAndContent);
+				$("#commentPager").html(pagerAndContent.content);
+	
+	            //do your logic,maybe use handlebars render result
+	        }
+	    }, {
+	        error : function(data) {
+	            console.log(data);
+	        }
+	    });
+	}
 
 ```
 
 ##7.2 步骤2 Controller接收请求并处理
 
 ```JAVA
+
     @ClientCache(value = TimeInterval.SECONDS_PER_MINUTE * 30)
     @ResponseBody
     @RequestMapping(value={"/item/commentajax/{itemId}.json"},method=RequestMethod.POST,headers= HEADER_WITH_AJAX_SPRINGMVC)
@@ -276,78 +282,82 @@ function loadPageData(pageNo) {
 ##7.3 步骤3 解析ajax返回结果
 拿到ajax 返回结果后, 你可以使用 
     
-```javascript    
-$("#commentPager").html(pagerAndContent.content);
+```javascript 
+   
+	$("#commentPager").html(pagerAndContent.content);
+	
 ```
 
 将分页结果内容渲染到某div 或者p标签容器内
 
  
 ##7.4 原理解析
-当PagerType 参数类型设置为  `PagerType.NO_REDIRECT` ,解析出来的分页的链接将使用 " javascript:void(0); " 替代
+当`PagerType` 参数类型设置为  `PagerType.NO_REDIRECT` ,解析出来的分页的链接将使用 `javascript:void(0);` 替代
 
 下面是渲染出来的html
 
 ![render](image/pager/5.png "render")
 
 ##7.5 步骤4 点击页码,取到分页码值发送新的Ajax请求
-当点击分页码,需要取到分页码的数值,发送新的ajax请求到controller, 可以在上面的原理图中看出,每个非当前页码上的a标签均有一个pageNoValue自定义属性,因此,你可以使用下面的方式取到该值,并发送新页码ajax请求:
+当点击分页码,需要取到分页码的数值,发送新的ajax请求到controller,可以在上面的原理图中看出,每个非当前页码上的a标签均有一个pageNoValue自定义属性,因此,你可以使用下面的方式取到该值,并发送新页码ajax请求:
 
 ```javascript
-$("#commentPager a:not(.btn-disabled)").live("click", function() {
-    loadPageData($(this).attr("pageNoValue"));
-});
+
+	$("#commentPager a:not(.btn-disabled)").live("click", function() {
+	    loadPageData($(this).attr("pageNoValue"));
+	});
+	
 ```
   
 ##7.6 关于自定义ajax velocity/pdp-pager-for-comment.vm 分页模板
 
 ```JAVA
 
-##第一页不显示首页和上一页
-#if(1 != ${pagerVMParam.currentPageNo})
-	<a class="next" pageNoValue="${pagerVMParam.prePageNo}" title="${i18nMap.get('feilong-pager.text.goto.pre')}" href="${pagerVMParam.preUrl}">${i18nMap.get('feilong-pager.text.prev')}</a>
-    ##// 如果导航编号里面没有首页 则添加首页
-	##// 导航里面 是否有第一页, 如果从开始1索引 则已经包含的首页包含
+	##第一页不显示首页和上一页
+	#if(1 != ${pagerVMParam.currentPageNo})
+		<a class="next" pageNoValue="${pagerVMParam.prePageNo}" title="${i18nMap.get('feilong-pager.text.goto.pre')}" href="${pagerVMParam.preUrl}">${i18nMap.get('feilong-pager.text.prev')}</a>
+	    ##// 如果导航编号里面没有首页 则添加首页
+		##// 导航里面 是否有第一页, 如果从开始1索引 则已经包含的首页包含
+		
+		#if (${pagerVMParam.startIteratorIndex} != 1)
+			<a pageNoValue="1" title="${i18nMap.get('feilong-pager.text.goto.first')}" href="${pagerVMParam.firstUrl}">1</a>
+		#end
+	#end
 	
-	#if (${pagerVMParam.startIteratorIndex} != 1)
-		<a pageNoValue="1" title="${i18nMap.get('feilong-pager.text.goto.first')}" href="${pagerVMParam.firstUrl}">1</a>
+	##开始迭代索引不等于1,并且开始迭代索引不等于2,显示3点
+	#if (${pagerVMParam.startIteratorIndex} != 1 && ${pagerVMParam.startIteratorIndex} != 2)
+		<span class="color_666">...</span>
 	#end
-#end
-
-##开始迭代索引不等于1,并且开始迭代索引不等于2,显示3点
-#if (${pagerVMParam.startIteratorIndex} != 1 && ${pagerVMParam.startIteratorIndex} != 2)
-	<span class="color_666">...</span>
-#end
-
-##循环所有的页码 显示导航编号
-#foreach( ${entry} in ${pagerVMParam.iteratorIndexMap.entrySet()} )
-	##当前 直接是数字编号
-    #if(${entry.key}==${pagerVMParam.currentPageNo})
-    	<a class="btn-disabled" href="${entry.value}">${entry.key}</a>
-    #else
-		##不是当前页面
-		<a pageNoValue="${entry.key}" title="${entry.key}${i18nMap.get('feilong-pager.text.pager')}" href="${entry.value}">${entry.key}</a>
-    #end
-#end
-
-##如果最后一个迭代索引不等于总页数,且最后一个迭代索引不等于总也是-1,那么 显示3点
-#set($allPageNoTo1=${pagerVMParam.allPageNo} - 1)
-#if (${pagerVMParam.endIteratorIndex} != ${pagerVMParam.allPageNo} && ${pagerVMParam.endIteratorIndex} != $allPageNoTo1)
-	<span class="color_666">...</span>
-#end
-
-##最后一页不显示下一页和末页
-#if(${pagerVMParam.allPageNo}!=${pagerVMParam.currentPageNo})
-	## 如果导航编号里面没有尾页 则添加尾页
-	##导航里面是否有最后一页, 如果结束的位置是allPageNo 则已经包含的尾页
-	#if(${pagerVMParam.endIteratorIndex} != ${pagerVMParam.allPageNo})
-		##跳转到最后一页
-		<a pageNoValue="$!{pagerVMParam.allPageNo}" title="${i18nMap.get('feilong-pager.text.goto.last')}" href="${pagerVMParam.lastUrl}">$!{pagerVMParam.allPageNo}</a>
+	
+	##循环所有的页码 显示导航编号
+	#foreach( ${entry} in ${pagerVMParam.iteratorIndexMap.entrySet()} )
+		##当前 直接是数字编号
+	    #if(${entry.key}==${pagerVMParam.currentPageNo})
+	    	<a class="btn-disabled" href="${entry.value}">${entry.key}</a>
+	    #else
+			##不是当前页面
+			<a pageNoValue="${entry.key}" title="${entry.key}${i18nMap.get('feilong-pager.text.pager')}" href="${entry.value}">${entry.key}</a>
+	    #end
 	#end
-
-	##跳转到下一页
-	<a class="next" pageNoValue="${pagerVMParam.nextPageNo}" title="${i18nMap.get('feilong-pager.text.goto.next')}" href="${pagerVMParam.nextUrl}">${i18nMap.get('feilong-pager.text.next')}</a>
-#end
+	
+	##如果最后一个迭代索引不等于总页数,且最后一个迭代索引不等于总也是-1,那么 显示3点
+	#set($allPageNoTo1=${pagerVMParam.allPageNo} - 1)
+	#if (${pagerVMParam.endIteratorIndex} != ${pagerVMParam.allPageNo} && ${pagerVMParam.endIteratorIndex} != $allPageNoTo1)
+		<span class="color_666">...</span>
+	#end
+	
+	##最后一页不显示下一页和末页
+	#if(${pagerVMParam.allPageNo}!=${pagerVMParam.currentPageNo})
+		## 如果导航编号里面没有尾页 则添加尾页
+		##导航里面是否有最后一页, 如果结束的位置是allPageNo 则已经包含的尾页
+		#if(${pagerVMParam.endIteratorIndex} != ${pagerVMParam.allPageNo})
+			##跳转到最后一页
+			<a pageNoValue="$!{pagerVMParam.allPageNo}" title="${i18nMap.get('feilong-pager.text.goto.last')}" href="${pagerVMParam.lastUrl}">$!{pagerVMParam.allPageNo}</a>
+		#end
+	
+		##跳转到下一页
+		<a class="next" pageNoValue="${pagerVMParam.nextPageNo}" title="${i18nMap.get('feilong-pager.text.goto.next')}" href="${pagerVMParam.nextUrl}">${i18nMap.get('feilong-pager.text.next')}</a>
+	#end
 ```
  
 #8 附录
@@ -356,13 +366,14 @@ $("#commentPager a:not(.btn-disabled)").live("click", function() {
 如:
 
 ```CSS
-div.digg a                     {border:1px solid #aad;padding:2px 5px;margin:2px;color:#009;text-decoration:none}
-div.digg a:link             {color:#009;}
-div.digg a:visited             {color:#009;}
-div.digg a:hover             {border:1px solid #009;color:#000;}
-div.digg a:active             {border:1px solid #009;color:#000;}
-div.digg span.current         {border:1px solid #009;padding:2px 5px;margin:2px;font-weight:bold;color:#fff;background:#009}
-div.digg span.disabled         {border:1px solid #999;padding:2px 5px;margin:2px;color:#777;}
+
+	div.digg a                  {border:1px solid #aad;padding:2px 5px;margin:2px;color:#009;text-decoration:none}
+	div.digg a:link             {color:#009;}
+	div.digg a:visited          {color:#009;}
+	div.digg a:hover            {border:1px solid #009;color:#000;}
+	div.digg a:active           {border:1px solid #009;color:#000;}
+	div.digg span.current       {border:1px solid #009;padding:2px 5px;margin:2px;font-weight:bold;color:#fff;background:#009}
+	div.digg span.disabled      {border:1px solid #999;padding:2px 5px;margin:2px;color:#777;}
 ```
 
  其中 digg是 皮肤名称,你也可以根据这样的层级结构,建个自己的皮肤 
@@ -374,95 +385,95 @@ div.digg span.disabled         {border:1px solid #999;padding:2px 5px;margin:2px
 ##8.2 默认的feilong-default-pager.vm代码
 
 ```JAVA
-#**
-    这是个示例或者默认的模板,通过这个模板,可以看到哪些变量可以使用
-    每个商城可以使用这个模板,也可以自定义模板来使用
-	
-	该VM 可以取到两个变量:
-	
-    	pagerVMParam	:	包含各种显示数字/链接 参数
-    	i18nMap			:	包含国际化信息
-	
-    @author <a href="mailto:venusdrogon@163.com">金鑫</a>
-    @version 1.0.0 2010-2-3 下午01:03:14
-    @version 1.0.5 May 3, 2014 1:44:08 PM
-    @since 1.0.0
-*#
-<div class="div_feilongPager ${pagerVMParam.skin}" style="text-align:left">
-	##总数
-	<span class="span_pagerInfo">${i18nMap.get('feilong-pager.text.totalCount')}${pagerVMParam.totalCount}</span>
-	##当前第${pagerVMParam.currentPageNo}页/共${pagerVMParam.allPageNo}页
-	<span class="span_pagerInfo" title="${i18nMap.get('feilong-pager.text.current')}${pagerVMParam.currentPageNo}${i18nMap.get('feilong-pager.text.pager')}/${i18nMap.get('feilong-pager.text.total')}${pagerVMParam.allPageNo}${i18nMap.get('feilong-pager.text.pager')}">${pagerVMParam.currentPageNo}/${pagerVMParam.allPageNo}</span>
 
-##第一页不显示首页和上一页
-#if(1 != ${pagerVMParam.currentPageNo})
-	<a pageNoValue="${pagerVMParam.prePageNo}" title="${i18nMap.get('feilong-pager.text.goto.pre')}" href="${pagerVMParam.preUrl}">${i18nMap.get('feilong-pager.text.prev')}</a>
-    ##// 如果导航编号里面没有首页 则添加首页
-	##// 导航里面 是否有第一页, 如果从开始1索引 则已经包含的首页包含
+	#**
+	    这是个示例或者默认的模板,通过这个模板,可以看到哪些变量可以使用
+	    每个商城可以使用这个模板,也可以自定义模板来使用
+		
+		该VM 可以取到两个变量:
+		
+	    	pagerVMParam	:	包含各种显示数字/链接 参数
+	    	i18nMap			:	包含国际化信息
+		
+	    @author <a href="mailto:venusdrogon@163.com">金鑫</a>
+	    @version 1.0.0 2010-2-3 下午01:03:14
+	    @version 1.0.5 May 3, 2014 1:44:08 PM
+	    @since 1.0.0
+	*#
+	<div class="div_feilongPager ${pagerVMParam.skin}" style="text-align:left">
+		##总数
+		<span class="span_pagerInfo">${i18nMap.get('feilong-pager.text.totalCount')}${pagerVMParam.totalCount}</span>
+		##当前第${pagerVMParam.currentPageNo}页/共${pagerVMParam.allPageNo}页
+		<span class="span_pagerInfo" title="${i18nMap.get('feilong-pager.text.current')}${pagerVMParam.currentPageNo}${i18nMap.get('feilong-pager.text.pager')}/${i18nMap.get('feilong-pager.text.total')}${pagerVMParam.allPageNo}${i18nMap.get('feilong-pager.text.pager')}">${pagerVMParam.currentPageNo}/${pagerVMParam.allPageNo}</span>
 	
-	#if (${pagerVMParam.startIteratorIndex} != 1)
-		<a pageNoValue="1" title="${i18nMap.get('feilong-pager.text.goto.first')}" href="${pagerVMParam.firstUrl}">1</a>
+	##第一页不显示首页和上一页
+	#if(1 != ${pagerVMParam.currentPageNo})
+		<a pageNoValue="${pagerVMParam.prePageNo}" title="${i18nMap.get('feilong-pager.text.goto.pre')}" href="${pagerVMParam.preUrl}">${i18nMap.get('feilong-pager.text.prev')}</a>
+	    ##// 如果导航编号里面没有首页 则添加首页
+		##// 导航里面 是否有第一页, 如果从开始1索引 则已经包含的首页包含
+		
+		#if (${pagerVMParam.startIteratorIndex} != 1)
+			<a pageNoValue="1" title="${i18nMap.get('feilong-pager.text.goto.first')}" href="${pagerVMParam.firstUrl}">1</a>
+		#end
 	#end
-#end
-
-##开始迭代索引不等于1,并且开始迭代索引不等于2,显示3点
-#if (${pagerVMParam.startIteratorIndex} != 1 && ${pagerVMParam.startIteratorIndex} != 2)
-	<span class="color_666">...</span>
-#end
-
-##循环所有的页码 显示导航编号
-#foreach( ${entry} in ${pagerVMParam.iteratorIndexMap.entrySet()} )
-	##当前 直接是数字编号
-    #if(${entry.key}==${pagerVMParam.currentPageNo})
-		<span class="current">${entry.key}</span>
-    #else
-		##不是当前页面
-		<a pageNoValue="${entry.key}" title="${i18nMap.get('feilong-pager.text.goto')}${entry.key}${i18nMap.get('feilong-pager.text.pager')}" href="${entry.value}">${entry.key}</a>
-    #end
-#end
-
-##如果最后一个迭代索引不等于总页数,且最后一个迭代索引不等于总也是-1,那么 显示3点
-#set($allPageNoTo1=${pagerVMParam.allPageNo} - 1)
-#if (${pagerVMParam.endIteratorIndex} != ${pagerVMParam.allPageNo} && ${pagerVMParam.endIteratorIndex} != $allPageNoTo1)
-	<span class="color_666">...</span>
-#end
-
-##最后一页不显示下一页和末页
-#if(${pagerVMParam.allPageNo}!=${pagerVMParam.currentPageNo})
-	## 如果导航编号里面没有尾页 则添加尾页
-	##导航里面是否有最后一页, 如果结束的位置是allPageNo 则已经包含的尾页
-	#if(${pagerVMParam.endIteratorIndex} != ${pagerVMParam.allPageNo})
-		##跳转到最后一页
-		<a pageNoValue="$!{pagerVMParam.allPageNo}" title="${i18nMap.get('feilong-pager.text.goto.last')}" href="${pagerVMParam.lastUrl}">$!{pagerVMParam.allPageNo}</a>
+	
+	##开始迭代索引不等于1,并且开始迭代索引不等于2,显示3点
+	#if (${pagerVMParam.startIteratorIndex} != 1 && ${pagerVMParam.startIteratorIndex} != 2)
+		<span class="color_666">...</span>
 	#end
-
-	##跳转到下一页
-	<a pageNoValue="${pagerVMParam.nextPageNo}" title="${i18nMap.get('feilong-pager.text.goto.next')}" href="${pagerVMParam.nextUrl}">${i18nMap.get('feilong-pager.text.next')}</a>
-#end
-
-	<input type="text" value="${pagerVMParam.currentPageNo}" class="feilongGotoInput" pagerUrlTemplateHref="${pagerVMParam.pagerUrlTemplate.href}" templateValue="${pagerVMParam.pagerUrlTemplate.templateValue}" pageParamName="${pagerVMParam.pageParamName}"/>/${pagerVMParam.allPageNo}<button value="go">Go</button>
-</div>
-
-<script type="text/javascript">
-    $(function() {
-	##回车事件
-		$(".feilongGotoInput").keydown( function() { 
-			if (event.keyCode == 13) { 
-    			var pageNoValue=$(this).val();
-				if(""!=pageNoValue&&pageNoValue>0){
-				
-					var templateValue=$(this).attr("templateValue");
-					var pageParamName=$(this).attr("pageParamName");
-					var pagerUrlTemplateHref=$(this).attr("pagerUrlTemplateHref");
+	
+	##循环所有的页码 显示导航编号
+	#foreach( ${entry} in ${pagerVMParam.iteratorIndexMap.entrySet()} )
+		##当前 直接是数字编号
+	    #if(${entry.key}==${pagerVMParam.currentPageNo})
+			<span class="current">${entry.key}</span>
+	    #else
+			##不是当前页面
+			<a pageNoValue="${entry.key}" title="${i18nMap.get('feilong-pager.text.goto')}${entry.key}${i18nMap.get('feilong-pager.text.pager')}" href="${entry.value}">${entry.key}</a>
+	    #end
+	#end
+	
+	##如果最后一个迭代索引不等于总页数,且最后一个迭代索引不等于总也是-1,那么 显示3点
+	#set($allPageNoTo1=${pagerVMParam.allPageNo} - 1)
+	#if (${pagerVMParam.endIteratorIndex} != ${pagerVMParam.allPageNo} && ${pagerVMParam.endIteratorIndex} != $allPageNoTo1)
+		<span class="color_666">...</span>
+	#end
+	
+	##最后一页不显示下一页和末页
+	#if(${pagerVMParam.allPageNo}!=${pagerVMParam.currentPageNo})
+		## 如果导航编号里面没有尾页 则添加尾页
+		##导航里面是否有最后一页, 如果结束的位置是allPageNo 则已经包含的尾页
+		#if(${pagerVMParam.endIteratorIndex} != ${pagerVMParam.allPageNo})
+			##跳转到最后一页
+			<a pageNoValue="$!{pagerVMParam.allPageNo}" title="${i18nMap.get('feilong-pager.text.goto.last')}" href="${pagerVMParam.lastUrl}">$!{pagerVMParam.allPageNo}</a>
+		#end
+	
+		##跳转到下一页
+		<a pageNoValue="${pagerVMParam.nextPageNo}" title="${i18nMap.get('feilong-pager.text.goto.next')}" href="${pagerVMParam.nextUrl}">${i18nMap.get('feilong-pager.text.next')}</a>
+	#end
+	
+		<input type="text" value="${pagerVMParam.currentPageNo}" class="feilongGotoInput" pagerUrlTemplateHref="${pagerVMParam.pagerUrlTemplate.href}" templateValue="${pagerVMParam.pagerUrlTemplate.templateValue}" pageParamName="${pagerVMParam.pageParamName}"/>/${pagerVMParam.allPageNo}<button value="go">Go</button>
+	</div>
+	
+	<script type="text/javascript">
+	    $(function() {
+		##回车事件
+			$(".feilongGotoInput").keydown( function() { 
+				if (event.keyCode == 13) { 
+	    			var pageNoValue=$(this).val();
+					if(""!=pageNoValue&&pageNoValue>0){
 					
-    				location.href=pagerUrlTemplateHref.replace(pageParamName+"="+templateValue,pageParamName+"="+pageNoValue);
+						var templateValue=$(this).attr("templateValue");
+						var pageParamName=$(this).attr("pageParamName");
+						var pagerUrlTemplateHref=$(this).attr("pagerUrlTemplateHref");
+						
+	    				location.href=pagerUrlTemplateHref.replace(pageParamName+"="+templateValue,pageParamName+"="+pageNoValue);
+					}
 				}
-			}
-		});
-});
-</script>
+			});
+	});
+	</script>
 ```
-
 
 ##8.3 messages/feilong-pager.properties
  
