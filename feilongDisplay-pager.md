@@ -184,7 +184,7 @@ function loadPageData(pageNo) {
         		console.log(pagerAndContent);
 			$("#commentPager").html(pagerAndContent.content);
 
-            //do your logic
+            //do your logic,maybe use handlebars render result
         }
     }, {
         error : function(data) {
