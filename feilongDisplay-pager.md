@@ -195,55 +195,45 @@ function loadPageData(pageNo) {
 
 ```
 
-
 ##7.2 步骤2 Controller接收请求并处理
 
 ```JAVA
-	@ResponseBody
-	@RequestMapping(value={"/item/commentajax/{itemId}.json"},method=RequestMethod.POST,headers=HEADER_WITH_AJAX_SPRINGMVC)
-    public PagerAndContent<CommentViewCommand> doHandler2(@PathVariable("itemId") Long itemId,HttpServletRequest request){
-        Pager<CommentViewCommand> pager = getPager(itemId, request);
-        if (Validator.isNullOrEmpty(pager)) {
+    @ClientCache(value = TimeInterval.SECONDS_PER_MINUTE * 30)
+    @ResponseBody
+    @RequestMapping(value={"/item/commentajax/{itemId}.json"},method=RequestMethod.POST,headers= HEADER_WITH_AJAX_SPRINGMVC)
+    public CommentPagerAndContent doHandler2(@PathVariable("itemId") Long itemId,HttpServletRequest request){
+        Pagination<RateCommand> rateCommandPagination = getRateCommandPagination(itemId, request);
+        if (Validator.isNullOrEmpty(rateCommandPagination)){
             return null;
         }
-        String pagerContent = getPagerContent(Integer.parseInt("" + pager.getCount()), request);
-        return new PagerAndContent<CommentViewCommand>(pager, pagerContent);
-	}
-```
 
+        Pager<CommentViewCommand> pager = toCommentViewCommandPager(request, rateCommandPagination);
+        //***********************************************************************************
+        CommentPagerAndContent commentPagerAndContent = new CommentPagerAndContent();
+        commentPagerAndContent.setPager(pager);
+        commentPagerAndContent.setContent(getPagerContent(Integer.parseInt("" + pager.getCount()), request));
+        commentPagerAndContent.setItemRateFitTypeAndValueMap(commentManager.calcSizeCommentScale(itemId));
+        return commentPagerAndContent;
+    }
 
-```JAVA
-    private Pager<CommentViewCommand> getPager(Long itemId,HttpServletRequest request){
+    private Pagination<RateCommand> getRateCommandPagination(Long itemId,HttpServletRequest request){
         Page page = constructPage(request);
 
         Sort[] sorts = Sort.parse("tpir.create_time desc");
         Pagination<RateCommand> rateCommandPagination = sdkItemManager.findItemRateListByItemId(page, itemId, sorts);
 
-        if (Validator.isNullOrEmpty(rateCommandPagination) || Validator.isNullOrEmpty(rateCommandPagination.getItems())) {
+        if (Validator.isNullOrEmpty(rateCommandPagination) || Validator.isNullOrEmpty(rateCommandPagination.getItems())){
             LOGGER.info("when itemId:[{}],rateCommandPagination isNullOrEmpty or isNullOrEmpty(rateCommandPagination.getItems()) ", itemId);
             return null;
         }
 
-        if (LOGGER.isDebugEnabled()) {
+        if (LOGGER.isDebugEnabled()){
             LOGGER.debug("rateCommandPagination:{}", JsonUtil.format(rateCommandPagination));
         }
-        return buildCommentViewCommandPager(request, rateCommandPagination);
+        return rateCommandPagination;
     }
-```
 
-```JAVA
-   /**
-     * Builds the comment view command pager.
-     *
-     * @param request
-     *            the request
-     * @param rateCommandPagination
-     *            the rate command pagination
-     * @return the pager< comment view command>
-     */
-    private Pager<CommentViewCommand> buildCommentViewCommandPager(
-                    HttpServletRequest request,
-                    Pagination<RateCommand> rateCommandPagination){
+    private Pager<CommentViewCommand> toCommentViewCommandPager(HttpServletRequest request,Pagination<RateCommand> rateCommandPagination){
 
         List<RateCommand> items = rateCommandPagination.getItems();
 
@@ -264,38 +254,27 @@ function loadPageData(pageNo) {
                         Integer.parseInt("" + rateCommandPagination.getCount()));
         pager.setItemList(commentViewCommandList);
 
-        if (LOGGER.isDebugEnabled()) {
+        if (LOGGER.isDebugEnabled()){
             LOGGER.debug(JsonUtil.format(pager));
         }
         return pager;
     }
-```
 
-```JAVA
-    /**
-     * 获得 pager content.
-     *
-     * @param totalCount
-     *            总数是多少
-     * @param request
-     *            the request
-     * @return the pager content
-     */
     private String getPagerContent(Integer totalCount,HttpServletRequest request){
         PagerParams pagerParams = new PagerParams(totalCount, PagerType.NO_REDIRECT);
-        //评论的分页模板
-        pagerParams.setVmPath("velocity/pdp-pager-for-comment.vm");
+
+        pagerParams.setVmPath("velocity/pdp-pager-for-comment.vm");//评论的分页模板
         pagerParams.setPageSize(perPageSize());
         pagerParams.setCurrentPageNo(getPageNoParam(request));
         return PagerBuilder.buildPagerContent(pagerParams);
     }
 ```
 
-上面方法中,关键参数是  PagerType.NO_REDIRECT,标识渲染出来的html代码不需要跳转
+
+上面方法中,关键参数是  `PagerType.NO_REDIRECT`,标识渲染出来的html代码不需要跳转
 
 ##7.3 步骤3 解析ajax返回结果
 拿到ajax 返回结果后, 你可以使用 
-
     
 ```javascript    
 $("#commentPager").html(pagerAndContent.content);
@@ -305,7 +284,7 @@ $("#commentPager").html(pagerAndContent.content);
 
  
 ##7.4 原理解析
-当PagerType 参数类型设置为  PagerType.NO_REDIRECT ,解析出来的分页的链接将使用 " javascript:void(0); " 替代
+当PagerType 参数类型设置为  `PagerType.NO_REDIRECT` ,解析出来的分页的链接将使用 " javascript:void(0); " 替代
 
 下面是渲染出来的html
 
