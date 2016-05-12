@@ -27,7 +27,7 @@ Ajax		|即“Asynchronous Javascript And XML”（异步JavaScript和XML），�
 内置皮肤样式参见[附录部分](#user-content-81-内置皮肤样式说明  "8.1 内置皮肤样式说明")  
 
 ##2.2 支持自定义velocity分页模版
- 见自定义vm部分
+ 见[自定义vm部分](#user-content-82-默认的feilong-default-pagervm代码  "8.2 默认的feilong-default-pager.vm代码") 
  
 ##2.3 自动识别是否是forwoad 页面连接
  
@@ -36,7 +36,7 @@ Ajax		|即“Asynchronous Javascript And XML”（异步JavaScript和XML），�
 ![center](image/pager/1.png "center") 
 
 ##2.5 分页页码支持根据页码数字自动显示分页码个数
-见参数说明里面的 maxIndexPages参数
+见参数说明里面的 [maxIndexPages参数](#user-content-52-optional-parameters) 
 
 ##2.6 支持国际化
 since (1.0.5 new feature)
@@ -52,7 +52,7 @@ since (1.0.5 new feature)
 
 ![maxsize](image/pager/3.png "maxsize")
 
-见参数 maxShowPageNo (1.0.5 new feature)
+见参数 [maxShowPageNo](#user-content-52-optional-parameters) (1.0.5 new feature)
 
 ##2.9 经过大型项目检验,通用严格的安全扫描测试
 Esprit,Nike,Underarmour,blanja等大型项目都有使用该标签,并通过严格的安全扫描测试
@@ -123,16 +123,16 @@ count	|数据总数	|Integer	|1.0	|-	|true
 
 
 参数	|说明	|类型	|Since	|默认值	|是否支持动态参数
-:---- | :---------|:---- | :---------| :---------| :---------
-pageSize	|每一页显示多少个数据|	Integer	|1.0	|20	|true
-vmPath|	分页解析的vm模版	|String|	1.0|	velocity/feilong-default-pager.vm	|true
-skin	|皮肤,内置24种常用皮肤 <br>*需要引入feilong-pager.css	|String	|1.0	|digg	|true
-pageParamName	|url分页页码参数	|String	|1.0	|pageNo|	true
-maxIndexPages (deprecated )	|最多显示多少个导航页码,<br>如果maxIndexPages 是0或者null,那么根据allpageNo,采用自动调节长度功能,<br>因为,如果页码大于1000的时候,如果还是10页码的显示(1001,1002,1003,1004,1005,1006,1007,1008,1009,1010) 显示上面会很长 ,会打乱页面布局 <br>•	当大于1000的页码 显示6个 即 1001,1002,1003,1004,1005,1006 类似于这样的<br> •	当大于100的页码 显示8个 即 101,102,103,104,105,106,107,108 类似于这样的 <br>•	其余,默认显示10条  <br>deprecated  参数名字取得不好,在将来的版本会更改替换,不建议使用这个参数	|Integer	|1.0|	-	|true
-locale	|国际化语言	|Locale	|1.0.5	|Locale.getDefault()	|true
-charsetType	|url编码	|String	|1.0.5	|UTF-8	|true
-pagerHtmlAttributeName|	vm被解析出来的文本,会被存在在这个变量中,作用域为pageContext,以便重复使用,<br>比如某些页面,上面下面都要显示同样的分页,方便用户操作此外,此变量名称允许变更,以便实现,同一页页面不同功能的的分页.	|String	|1.0.5	|feilongPagerHtml	|true
-maxShowPageNo|	最多显示页数,(-1或者不设置,默认显示所有页数)类似于淘宝不管搜索东西多少,最多显示100页 这是一种折中的处理方式，空间换时间。 <br>数据查询越往后翻，对服务器的压力越大，速度越低，而且从业务上来讲商品质量也越差，所以就没有必要给太多了。<br>新浪微博的时间轴也只给出了10页，同样的折中处理。	|Integer	|1.0.5	|-1	|true
+:---- 					| :---------|:---- | :---------| :---------| :---------
+pageSize				|每一页显示多少个数据|	Integer	|1.0	|20	|true
+vmPath					|分页解析的vm模版	|String|	1.0|	velocity/feilong-default-pager.vm	|true
+skin					|皮肤,内置24种常用皮肤 <br>*需要引入feilong-pager.css	|String	|1.0	|digg	|true
+pageParamName			|url分页页码参数	|String	|1.0	|pageNo|	true
+maxIndexPages(deprecated)|最多显示多少个导航页码,<br>如果maxIndexPages 是0或者null,那么根据allpageNo,采用自动调节长度功能,<br>因为,如果页码大于1000的时候,如果还是10页码的显示(1001,1002,1003,1004,1005,1006,1007,1008,1009,1010) 显示上面会很长 ,会打乱页面布局 <br>•	当大于1000的页码 显示6个 即 1001,1002,1003,1004,1005,1006 类似于这样的<br> •	当大于100的页码 显示8个 即 101,102,103,104,105,106,107,108 类似于这样的 <br>•	其余,默认显示10条  <br>deprecated  参数名字取得不好,在将来的版本会更改替换,不建议使用这个参数	|Integer	|1.0|	-	|true
+locale					|国际化语言	|Locale	|1.0.5	|Locale.getDefault()	|true
+charsetType				|url编码	|String	|1.0.5	|UTF-8	|true
+pagerHtmlAttributeName	|vm被解析出来的文本,会被存在在这个变量中,作用域为pageContext,以便重复使用,<br>比如某些页面,上面下面都要显示同样的分页,方便用户操作此外,此变量名称允许变更,以便实现,同一页页面不同功能的的分页.	|String	|1.0.5	|feilongPagerHtml	|true
+maxShowPageNo			|最多显示页数,(-1或者不设置,默认显示所有页数)类似于淘宝不管搜索东西多少,最多显示100页 这是一种折中的处理方式，空间换时间。 <br>数据查询越往后翻，对服务器的压力越大，速度越低，而且从业务上来讲商品质量也越差，所以就没有必要给太多了。<br>新浪微博的时间轴也只给出了10页，同样的折中处理。	|Integer	|1.0.5	|-1	|true
  
  
  
@@ -140,29 +140,28 @@ maxShowPageNo|	最多显示页数,(-1或者不设置,默认显示所有页数)�
 
 默认的velocity\feilong-default-pager.vm ,很大程度上已经包含了大部分需求功能，但是可能实际项目中有特殊的需求，因此可以使用自定义pager vm 模板
 
-
-在Pager vm 模板中可以使用的参数有 6.1 PagerVMParam对象 以及 6.2 i18nMap对象 (国际化使用的文案)
+在Pager vm模板中可以使用的参数有 6.1 PagerVMParam对象 以及 6.2 i18nMap对象 (国际化使用的文案)
  
 ##6.1 PagerVMParam对象
 
 变量名称	|说明	|类型	|since	|示例数据
-:---- | :---------|:---- | :---------| :---------
-totalCount	|数据总数	|int	|1.0	|1024
-skin	|设定的皮肤	|String	|1.0	|digg
+:---- 			| :---------|:---- | :---------| :---------
+totalCount		|数据总数	|int	|1.0	|1024
+skin			|设定的皮肤	|String	|1.0	|digg
 currentPageNo	|当前页码	|int	|1.0	|12
-allPageNo	|总页数	|int	|1.0	|103
-prePageNo	|上一页页码	|int	|1.4.0	|11
-nextPageNo	|下一页页码	|int	|1.4.0	|13
-pagerType	|分页类型	|PagerType	|1.4.0	|REDIRECT
-preUrl	|上一页链接	|String	|1.0	|/pager?page=7&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
-nextUrl	|下一页链接	|String	|1.0	|/pager?page=9&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
-firstUrl	|第一页的链接	|String	|1.0	|/pager?page=1&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
-lastUrl	|最后一页的链接	|String	|1.0	|/pager?page=1000&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
+allPageNo		|总页数	|int	|1.0	|103
+prePageNo		|上一页页码	|int	|1.4.0	|11
+nextPageNo		|下一页页码	|int	|1.4.0	|13
+pagerType		|分页类型	|PagerType	|1.4.0	|REDIRECT
+preUrl			|上一页链接	|String	|1.0	|/pager?page=7&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
+nextUrl			|下一页链接	|String	|1.0	|/pager?page=9&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
+firstUrl		|第一页的链接	|String	|1.0	|/pager?page=1&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
+lastUrl			|最后一页的链接	|String	|1.0	|/pager?page=1000&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
 hrefUrlTemplate	|链接的模板,以便前端js替换	|	|1.0	|/pager?page=-8888888&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
 startIteratorIndex	|开始迭代索引编号	|int	|1.0	|7
 endIteratorIndex	|结束迭代索引编号	|int	|1.0	|9
 iteratorIndexMap	|循环 迭代索引map key是编号，value 是页面链接	|LinkedHashMap<Integer, String>	|1.0	|"7": "/pager?page=7&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",<br>"8": "/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",<br>"9": "/pager?page=9&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88"
-pageParamName	|分页参数名称	|String	|1.0.6	|pageNo
+pageParamName		|分页参数名称	|String	|1.0.6	|pageNo
 pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate":             {<br>"href": "/pager?page=-88888888&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",<br>"templateValue": -88888888<br>},
 
  
@@ -276,7 +275,6 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
     }
 ```
 
-
 上面方法中,关键参数是  `PagerType.NO_REDIRECT`,标识渲染出来的html代码不需要跳转
 
 ##7.3 步骤3 解析Ajax返回结果
@@ -376,7 +374,7 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 	div.digg span.disabled      {border:1px solid #999;padding:2px 5px;margin:2px;color:#777;}
 ```
 
- 其中 digg是 皮肤名称,你也可以根据这样的层级结构,建个自己的皮肤
+ 其中 `digg`是 皮肤名称,你也可以根据这样的层级结构,建个自己的皮肤
  
  下图是内置皮肤 默认样式,您可以指定皮肤名字使用
 
