@@ -65,7 +65,11 @@ encodeHintTypeMargin	|指定边距,单位像素	|false	 |1	 |true
 	<feilongDisplay:barcode barcodeId="test" height="180" width="180" />
 	<div>哈哈哈哈</div>
 	
+	<hr />
+	<div>encodeHintTypeMargin 0</div>
+	<feilongDisplay:barcode barcodeId="testencodeHintTypeMargin" height="180" width="180" encodeHintTypeMargin="0" contents="http://www.baidu.com" />
 	
+	<hr />
 	<div>begin baidu test</div>
 	<feilongDisplay:barcode barcodeId="testBaidu" height="180" width="180" contents="http://www.baidu.com" />
 	<div>end baidu test</div>
@@ -74,4 +78,4 @@ encodeHintTypeMargin	|指定边距,单位像素	|false	 |1	 |true
 
 效果图:
 
-![center](image/barcode.png "center")
+![center](image/barcode/barcode.png "center")
