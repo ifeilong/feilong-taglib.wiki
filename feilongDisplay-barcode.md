@@ -44,6 +44,7 @@ barcodeId	|用来标识唯一的barcode,这样同一个页面如果出现不同�
 contents	|生成二维码的内容,如果不设置默认是当前请求的url地址	|false	 |当前的url地址	 |true
 width	|Barcode 宽度	|false	 |300	 |true
 height	|Barcode 高度	|false	 |300	 |true
+encodeHintTypeMargin	|指定边距,单位像素	|false	 |1	 |true
 
  
 示例:
