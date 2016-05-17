@@ -59,10 +59,18 @@ value	|任意类型的值,最终toString 判断比较	|true	 |无	 |true
 
 ##3.原理说明:
 
-collection参数 ,会被转成 Iterator,支持  数组,Collection,Iterator,逗号分隔的String
+collection参数 ,会被转成 Iterator,
+
+支持  
+
+*   数组,
+*   Collection,
+*   Iterator,
+*   逗号分隔的String
+
 再循环 Iterator, 每个值toString 和 传入的 value.toString() 判断
 
-如果 有相等,则立即返回true
+如果有相等,则立即返回true
 否则返回false
 
 如果 collection参数为null,则返回false
