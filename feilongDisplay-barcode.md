@@ -15,6 +15,14 @@
 		<artifactId>feilong-tools-barcode</artifactId>
 		<version>${version.feilong-platform}</version>
 	</dependency>
+	
+	
+	<!--用于 com.feilong.taglib.display.barcode.BarcodeTag -->
+	<dependency>
+		<groupId>com.feilong.platform.framework</groupId>
+		<artifactId>feilong-framework-accessor</artifactId>
+		<version>${version.feilong-platform}</version>
+	</dependency>
 
 ```
 
