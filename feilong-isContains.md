@@ -1,7 +1,7 @@
 判断一个值,是否在一个集合(或者可以被转成Iterator)当中
  
 
-自定义标签参数说明:( feilong:isContain)
+自定义标签参数说明:( feilong:isContains)
 
 
 参数	|说明	|是否必须required	|默认	|是否支持动态参数
@@ -45,17 +45,17 @@ value	|任意类型的值,最终toString 判断比较	|true	 |无	 |true
 ```
 
 
-换成使用feilong:isContain 标签代码
+换成使用feilong:isContains 标签代码
 
 ```XML
-<feilong:isContain collection="${skuFromSolrCommand.labels }" value="limited" >		
+<feilong:isContains collection="${skuFromSolrCommand.labels }" value="limited" >		
 	<div class="icon_limitsale">
 		<em>限量发售</em>
 	</div>
-</feilong:isContain>
+</feilong:isContains>
 ```
 
-可以看出来,使用feilong:isContain 代码比较简洁易懂
+可以看出来,使用feilong:isContains 代码比较简洁易懂
 
 ##3.原理说明:
 
