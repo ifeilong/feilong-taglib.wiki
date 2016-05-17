@@ -65,6 +65,9 @@ collection参数 ,会被转成 Iterator,
 
 *   数组,
 *   Collection,
+*   Map (自动取 map 的values来迭代),
+*   Enumeration,
+*   Dictionary,
 *   Iterator,
 *   逗号分隔的String
 
