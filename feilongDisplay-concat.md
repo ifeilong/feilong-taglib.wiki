@@ -195,7 +195,8 @@ concat使用统一的配置模板,详见配置文件部分,生成的链接 统�
 	</feilongDisplay:httpConcat>
 ```		
 
-建议只合并同目录的css,不同目录的css不建议合并
+建议只`合并同目录的css,不同目录的css不建议合并`
+
 避免合并带来的相对路径图片样式问题
  
  
@@ -205,22 +206,22 @@ concat使用统一的配置模板,详见配置文件部分,生成的链接 统�
 
 ![原代码](image/concat/7.png "原代码")
  
-但是测试环境,tengine下,富文本编辑器出不来
+但是测试环境,`tengine`下,富文本编辑器出不来
 
 ![富文本编辑器出不来](image/concat/8.png "富文本编辑器出不来")
  
-路径里面会自动增加 一个default.css
+路径里面会自动增加一个default.css
 
 ![路径里面会自动增加 一个default.css](image/concat/9.png "路径里面会自动增加 一个default.css")
  
-看了下 kindeditor-all.js,js记载的时候 会自动加载两个css
+看了下 kindeditor-all.js,js记载的时候会自动加载两个css
 
 ![会自动加载两个css](image/concat/10.png "会自动加载两个css")
  
-因此富文本编辑器这样的插件,不要参与合并,单独起来,更改成 
+因此`富文本编辑器`这样的插件,不要参与合并,单独起来,更改成 
 
 ![不要参与合并,单独起来](image/concat/11.png "不要参与合并,单独起来")
  
 两个文件单独引用,合并引用会仍然会加载不了css,kindeditor语言包依赖于kindeditor.js,由于可能自定义的js会操作kindeditor对象,尽量将kindeditor依赖引用在前
 
-这么一来也可以看出,不管是css还是js尽量按照同目录合并,不同目录不合并的原则,可以减少很多麻烦
+这么一来也可以看出,不管是css还是js尽量按照`同目录合并,不同目录不合并`的原则,可以减少很多麻烦
