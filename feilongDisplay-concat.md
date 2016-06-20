@@ -1,21 +1,20 @@
-HTTP Concat
-
-jsp版本的 "css/js合并以及版本控制"的标签 
+jsp版本的 `css/js合并以及版本控制` 的标签 
  
 # 1 描述(Description):
 
-HttpConcatTag一个jsp版本的 "css/js合并以及版本控制"的自定义标签 
+`HttpConcatTag` 一个jsp版本的 `css/js合并以及版本控制` 的自定义标签 
 
 她能
 
-1.  生成的js/css链接,支持js/css http concat形式,可以很好的和tengine/apache mod_concat 协调工作
-```XML
-遵循Yahoo!前端优化准则第一条：减少HTTP请求发送次数
- 	如果开启 合并开关(见附录1),生成的连接,
-•	以两个问号(??)激活combo
-•	多文件之间用半角逗号(,)分开
-•	用一个?来便是时间戳
-```
+1.  生成的js/css链接,支持js/css http concat形式,可以很好的和 `tengine` / `apache mod_concat` 协调工作
+
+	```XML
+	遵循Yahoo!前端优化准则第一条：减少HTTP请求发送次数
+	 	如果开启 合并开关(见附录1),生成的连接,
+	•	以两个问号(??)激活combo
+	•	多文件之间用半角逗号(,)分开
+	•	用一个?来便是时间戳
+	```
 2.  支持版本控制
 3.  简化js,css写法,统一js/css输出的格式,避免手写出错,或者不符合html规范
 
@@ -23,16 +22,19 @@ HttpConcatTag一个jsp版本的 "css/js合并以及版本控制"的自定义标�
 ## 示例1:
 
 ```XML
-<feilongDisplay:httpConcat type="css" version="${version_css}">
-js/payment/memberAddress.css
-js/payment/order.css
-</feilongDisplay:httpConcat>
+
+	<feilongDisplay:httpConcat type="css" version="${version_css}">
+	js/payment/memberAddress.css
+	js/payment/order.css
+	</feilongDisplay:httpConcat>
+
 ```
  
 渲染结果:
 
 ```XML
-<link rel="stylesheet" type="text/css" media="screen" href="??js/payment/memberAddress.css,js/payment/order.css?20140514" />
+
+	<link rel="stylesheet" type="text/css" media="screen" href="??js/payment/memberAddress.css,js/payment/order.css?20140514" />
 ```
  
 # 2 参数(Parameters):
@@ -51,23 +53,24 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 ## 3.1 示例: 
 
 ```XML
-<feilongDisplay:httpConcat type="js" domain="${staticbase}/" version="${version_js}">
-<%-- 注意js 加载顺序,有依赖关系	--%>
-	scripts/pdp/pdp-common.js
-	scripts/pdp/sub_salesProperties.js
-
-	<%-- 
-		sub-*.jsp里面不放 js,统一在主页面进行加载
-		非核心js放下方 ,这样核心内容能优先加载
-		-- by feilong 
-	--%>
-	scripts/pdp/sub_sns.js
 	
-	<%-- handlebars--%>
-	scripts/util/handlebars/handlebars-v3.0.3.js
-	<%-- 图片延迟加载 --%>
-	scripts/plugins/jquery.lazyLoad.js
-</feilongDisplay:httpConcat> 
+	<feilongDisplay:httpConcat type="js" domain="${staticbase}/" version="${version_js}">
+	<%-- 注意js 加载顺序,有依赖关系	--%>
+		scripts/pdp/pdp-common.js
+		scripts/pdp/sub_salesProperties.js
+	
+		<%-- 
+			sub-*.jsp里面不放 js,统一在主页面进行加载
+			非核心js放下方 ,这样核心内容能优先加载
+			-- by feilong 
+		--%>
+		scripts/pdp/sub_sns.js
+		
+		<%-- handlebars--%>
+		scripts/util/handlebars/handlebars-v3.0.3.js
+		<%-- 图片延迟加载 --%>
+		scripts/plugins/jquery.lazyLoad.js
+	</feilongDisplay:httpConcat> 
 ```
 
 ## 3.2 要典: 
@@ -81,7 +84,7 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 7.	只有一条,不会使用concat,直接输出原生链接
 8.	可以写注释,但只支持JSP 的注释格式 <%--xxx --%>,不可使用HTML注释 <!---->
 
- 关于JSP注释,详见:http://roseindia.net/jsp/simple-jsp-example/comment.shtml
+关于JSP注释,详见:http://roseindia.net/jsp/simple-jsp-example/comment.shtml
 
 # 4 配置文件:
 
