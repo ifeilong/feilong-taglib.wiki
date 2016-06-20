@@ -24,8 +24,8 @@ jsp版本的 `css/js合并以及版本控制` 的标签
 ```XML
 
 	<feilongDisplay:httpConcat type="css" version="${version_css}">
-	js/payment/memberAddress.css
-	js/payment/order.css
+		js/payment/memberAddress.css
+		js/payment/order.css
 	</feilongDisplay:httpConcat>
 
 ```
@@ -55,7 +55,7 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 ```XML
 	
 	<feilongDisplay:httpConcat type="js" domain="${staticbase}/" version="${version_js}">
-	<%-- 注意js 加载顺序,有依赖关系	--%>
+		<%-- 注意js 加载顺序,有依赖关系	--%>
 		scripts/pdp/pdp-common.js
 		scripts/pdp/sub_salesProperties.js
 	
@@ -68,8 +68,6 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 		
 		<%-- handlebars--%>
 		scripts/util/handlebars/handlebars-v3.0.3.js
-		<%-- 图片延迟加载 --%>
-		scripts/plugins/jquery.lazyLoad.js
 	</feilongDisplay:httpConcat> 
 ```
 
@@ -82,9 +80,9 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 5.	按照书写的顺序,进行拼接
 6.	可以有空白行,程序会自动忽视空白行
 7.	只有一条,不会使用concat,直接输出原生链接
-8.	可以写注释,但只支持JSP 的注释格式 <%--xxx --%>,不可使用HTML注释 <!---->
+8.	可以写注释,但只支持JSP 的注释格式`<%--xxx --%>`,不可使用HTML注释 `<!---->`
 
-关于JSP注释,详见:http://roseindia.net/jsp/simple-jsp-example/comment.shtml
+	> 关于JSP注释,详见:http://roseindia.net/jsp/simple-jsp-example/comment.shtml
 
 # 4 配置文件:
 
