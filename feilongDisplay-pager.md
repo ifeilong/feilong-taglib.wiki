@@ -136,7 +136,7 @@ maxShowPageNo			|最多显示页数,(-1或者不设置,默认显示所有页数)
 
 ##5.3 关于locale
 
-locale,如果使用 ${requestScope['org.springframework.web.servlet.i18n.CookieLocaleResolver.LOCALE']} 但是如果不切换语言那么取不到值
+locale,如果使用 `${requestScope['org.springframework.web.servlet.i18n.CookieLocaleResolver.LOCALE']}` 但是如果不切换语言那么取不到值
 
 临时方案:
 
