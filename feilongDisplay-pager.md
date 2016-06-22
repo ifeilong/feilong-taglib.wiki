@@ -133,6 +133,23 @@ locale					|国际化语言	|Locale	|1.0.5	|Locale.getDefault()	|true
 charsetType				|url编码	|String	|1.0.5	|UTF-8	|true
 pagerHtmlAttributeName	|vm被解析出来的文本,会被存在在这个变量中,作用域为pageContext,以便重复使用,<br>比如某些页面,上面下面都要显示同样的分页,方便用户操作此外,此变量名称允许变更,以便实现,同一页页面不同功能的的分页.	|String	|1.0.5	|feilongPagerHtml	|true
 maxShowPageNo			|最多显示页数,(-1或者不设置,默认显示所有页数)类似于淘宝不管搜索东西多少,最多显示100页 这是一种折中的处理方式，空间换时间。 <br>数据查询越往后翻，对服务器的压力越大，速度越低，而且从业务上来讲商品质量也越差，所以就没有必要给太多了。<br>新浪微博的时间轴也只给出了10页，同样的折中处理。	|Integer	|1.0.5	|-1	|true
+
+##5.3 关于locale
+
+locale,如果使用 ${requestScope['org.springframework.web.servlet.i18n.CookieLocaleResolver.LOCALE']} 但是如果不切换语言那么取不到值
+
+临时方案:
+
+```JAVA
+
+	<%@ taglib prefix="spring" uri="http://www.springframework.org/tags"%>
+	<spring:eval var="locale" expression="T(org.springframework.web.servlet.support.RequestContextUtils).getLocale(pageContext.request)"></spring:eval>
+	
+	<feilongDisplay:pager 
+		...
+		locale="${locale}" 
+		.../>
+```
  
  
  
