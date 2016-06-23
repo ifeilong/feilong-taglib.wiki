@@ -150,7 +150,20 @@ locale,如果使用 `${requestScope['org.springframework.web.servlet.i18n.Cookie
 		locale="${locale}" 
 		.../>
 ```
- 
+
+正常方案(使用 [feilong spring el](https://github.com/venusdrogon/feilong-spring "feilong spring el") ):
+
+注:since 1.7.2
+
+```JAVA
+
+	<%@ taglib prefix="flsp" uri="http://java.feilong.com/el-spring"%>
+
+	<feilongDisplay:pager 
+		...
+		locale="${flsp:getLocale()}" 
+		.../>
+```
  
  
 #6 自定义velocity pager分页模板
