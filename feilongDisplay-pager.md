@@ -1,7 +1,7 @@
 #1 文档说明
 
 ##1.1 概述
-分页功能是商城乃至整个互联网应用最常用的功能之一,好的分页标签或者方案可以大大缩短工程师的开发时间，提高生产力.
+分页功能是商城乃至整个互联网应用最常用的功能之一,好的分页标签或者方案可以降低JSP开发的复杂度和维护量,缩短工程师的开发时间.
 
 ##1.2 阅读对象
 面向具有一定的网站开发能力，了解 JAVA、JSP 等开发语言的网站开发、维护和管理人员
@@ -129,7 +129,7 @@ vmPath					|分页解析的vm模版	|String|	1.0|	velocity/feilong-default-pager
 skin					|皮肤,内置24种常用皮肤 <br>*需要引入feilong-pager.css	|String	|1.0	|digg	|true
 pageParamName			|url分页页码参数	|String	|1.0	|pageNo|	true
 maxIndexPages(deprecated)|最多显示多少个导航页码,<br>如果maxIndexPages 是0或者null,那么根据allpageNo,采用自动调节长度功能,<br>因为,如果页码大于1000的时候,如果还是10页码的显示(1001,1002,1003,1004,1005,1006,1007,1008,1009,1010) 显示上面会很长 ,会打乱页面布局 <br>•	当大于1000的页码 显示6个 即 1001,1002,1003,1004,1005,1006 类似于这样的<br> •	当大于100的页码 显示8个 即 101,102,103,104,105,106,107,108 类似于这样的 <br>•	其余,默认显示10条  <br>deprecated  参数名字取得不好,在将来的版本会更改替换,不建议使用这个参数	|Integer	|1.0|	-	|true
-locale					|国际化语言	|Locale	|1.0.5	|request.getLocale()	|true
+locale					|国际化语言,支持 java.util.Locale 或 String 类型的实例	|Locale	|1.0.5	|request.getLocale()	|true
 charsetType				|url编码	|String	|1.0.5	|UTF-8	|true
 pagerHtmlAttributeName	|vm被解析出来的文本,会被存在在这个变量中,作用域为pageContext,以便重复使用,<br>比如某些页面,上面下面都要显示同样的分页,方便用户操作此外,此变量名称允许变更,以便实现,同一页页面不同功能的的分页.	|String	|1.0.5	|feilongPagerHtml	|true
 maxShowPageNo			|最多显示页数,(-1或者不设置,默认显示所有页数)类似于淘宝不管搜索东西多少,最多显示100页 这是一种折中的处理方式，空间换时间。 <br>数据查询越往后翻，对服务器的压力越大，速度越低，而且从业务上来讲商品质量也越差，所以就没有必要给太多了。<br>新浪微博的时间轴也只给出了10页，同样的折中处理。	|Integer	|1.0.5	|-1	|true
@@ -162,6 +162,20 @@ locale,如果使用 `${requestScope['org.springframework.web.servlet.i18n.Cookie
 	<feilongDisplay:pager 
 		...
 		locale="${flsp:getLocale()}" 
+		.../>
+```
+
+### 5.3.3 支持 String 类型的实例:
+
+注:since 1.7.2
+
+```JAVA
+
+	<%@ taglib prefix="flsp" uri="http://java.feilong.com/el-spring"%>
+
+	<feilongDisplay:pager 
+		...
+		locale="zh_CN" 
 		.../>
 ```
  
