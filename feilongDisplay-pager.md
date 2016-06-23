@@ -138,7 +138,7 @@ maxShowPageNo			|最多显示页数,(-1或者不设置,默认显示所有页数)
 
 locale,如果使用 `${requestScope['org.springframework.web.servlet.i18n.CookieLocaleResolver.LOCALE']}` 但是如果不切换语言那么取不到值
 
-临时方案:
+### 临时方案:
 
 ```JAVA
 
@@ -151,7 +151,7 @@ locale,如果使用 `${requestScope['org.springframework.web.servlet.i18n.Cookie
 		.../>
 ```
 
-正常方案(使用 [feilong spring el](https://github.com/venusdrogon/feilong-spring "feilong spring el") ):
+### 正常方案(使用 [feilong spring el](https://github.com/venusdrogon/feilong-spring "feilong spring el") ):
 
 注:since 1.7.2
 
