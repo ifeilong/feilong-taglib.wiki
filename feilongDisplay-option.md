@@ -36,7 +36,7 @@ selectedKey	|选中的key,可以不传,那么没有option会是选中状态,如�
 ###2.1我们现在需要在jsp中渲染成 select option 项,我们可以使用下面的方式:
 
 
-```XML
+```HTML
 	
 	<select name="education">
 	    <feilongDisplay:option baseName="i18n/education" />
@@ -44,17 +44,20 @@ selectedKey	|选中的key,可以不传,那么没有option会是选中状态,如�
 
 ```
 此时页面渲染结果为
- 
-        <select name="education">
-            <option value="edu.option1">初中</option>
-            <option value="edu.option2">高中</option>
-            <option value="edu.option3">中专</option>
-            <option value="edu.option4">大专</option>
-            <option value="edu.option5">本科</option>
-            <option value="edu.option6">硕士</option>
-            <option value="edu.option7">博士</option>
-            <option value="edu.option8">其他</option>
-        </select>
+
+```HTML
+
+	<select name="education">
+	    <option value="edu.option1">初中</option>
+	    <option value="edu.option2">高中</option>
+	    <option value="edu.option3">中专</option>
+	    <option value="edu.option4">大专</option>
+	    <option value="edu.option5">本科</option>
+	    <option value="edu.option6">硕士</option>
+	    <option value="edu.option7">博士</option>
+	    <option value="edu.option8">其他</option>
+	</select>
+```
 
 
 ###2.2 关于 selectedKey:
