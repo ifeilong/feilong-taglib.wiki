@@ -104,7 +104,7 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 
 ## 4.2 文件内容:
 
-```XML
+```Properties
 
 	#是否支持httpconcat
 	httpconcat.support=true
