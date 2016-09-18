@@ -29,11 +29,12 @@
 修改成
 
 ```XML
-    <dependency>
-		<groupId>com.feilong.platform</groupId>
-		<artifactId>feilong-taglib</artifactId>
-    	<version>${version.feilong-platform}</version>
-    </dependency>
+		<!--feilong-taglib -->
+		<dependency>
+			<groupId>com.feilong.platform</groupId>
+			<artifactId>feilong-taglib</artifactId>
+			<version>${version.feilong-platform}</version>
+		</dependency>
 
 ```
 
