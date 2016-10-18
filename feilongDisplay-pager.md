@@ -1,23 +1,22 @@
 ## 1. 文档说明
 
 ### 1.1 概述
-分页是商城乃至整个互联网应用最常用的功能之一,好的分页标签及方案可以降低开发的复杂度和维护量,缩短工程师的开发时间.
+  分页是商城乃至整个互联网应用最常用的功能之一,好的分页标签及方案可以降低开发的复杂度和维护量,缩短工程师的开发时间.
 
 ### 1.2 阅读对象
-面向具有一定的网站开发能力,了解 JAVA、JSP 等开发语言的网站开发、维护人员
+  面向具有一定的网站开发能力,了解 JAVA、JSP 等开发语言的网站开发、维护人员
 
 ### 1.3 专业术语
 
-术语			|解释
-:---- 		|:---------
-taglib		|自定义标签
-pager		|分页
-velocity	|来自apache基金会的一个基于java的模板引擎(template engine),参见 http://velocity.apache.org/
-Jsp			|全名为`Java Server Pages`,是由Sun 公司倡导、许多公司参与一起建立的一种动态网页技术标准,参见 http://www.oracle.com/technetwork/java/javaee/jsp/index.html
-properties	|properties文件是java中的一种配置文件,主要用于表达配置信息,文件类型为*.properties,格式为文本文件,文件的内容是格式是"键=值"的格式
-I18n		|来源是英文单词 `internationalization` 的首末字符i和n,18为中间的字符数 ,是 `国际化` 的简称.
-Ajax		|即 `Asynchronous Javascript And XML`(异步JavaScript和XML),是指一种创建交互式网页应用的网页开发技术
-
+	术语			|解释
+	:---- 		|:---------
+	taglib		|自定义标签
+	pager		|分页
+	velocity	|来自apache基金会的一个基于java的模板引擎(template engine),参见 http://velocity.apache.org/
+	Jsp			|全名为`Java Server Pages`,是由Sun 公司倡导、许多公司参与一起建立的一种动态网页技术标准,参见 http://www.oracle.com/technetwork/java/javaee/jsp/index.html
+	properties	|properties文件是java中的一种配置文件,主要用于表达配置信息,文件类型为*.properties,格式为文本文件,文件的内容是格式是"键=值"的格式
+	I18n		|来源是英文单词 `internationalization` 的首末字符i和n,18为中间的字符数 ,是 `国际化` 的简称.
+	Ajax		|即 `Asynchronous Javascript And XML`(异步JavaScript和XML),是指一种创建交互式网页应用的网页开发技术
  
 ## 2. 特性介绍
 
