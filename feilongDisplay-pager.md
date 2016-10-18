@@ -1,92 +1,94 @@
-#1 文档说明
+## 1. 文档说明
 
-##1.1 概述
-分页功能是商城乃至整个互联网应用最常用的功能之一,好的分页标签或者方案可以降低JSP开发的复杂度和维护量,缩短工程师的开发时间.
+### 1.1 概述
+分页是商城乃至整个互联网应用最常用的功能之一,好的分页标签及方案可以降低开发的复杂度和维护量,缩短工程师的开发时间.
 
-##1.2 阅读对象
-面向具有一定的网站开发能力，了解 JAVA、JSP 等开发语言的网站开发、维护和管理人员
+### 1.2 阅读对象
+面向具有一定的网站开发能力,了解 JAVA、JSP 等开发语言的网站开发、维护人员
 
-##1.3 专业术语
+### 1.3 专业术语
 
 术语			|解释
 :---- 		|:---------
 taglib		|自定义标签
 pager		|分页
 velocity	|来自apache基金会的一个基于java的模板引擎(template engine),参见 http://velocity.apache.org/
-Jsp			|全名为Java Server Pages，是由Sun Microsystems公司倡导、许多公司参与一起建立的一种动态网页技术标准,参见 jsp index
-properties	|properties文件是java中的一种配置文件，主要用于表达配置信息，文件类型为*.properties，格式为文本文件，文件的内容是格式是"键=值"的格式
-I18n		|来源是英文单词 internationalization的首末字符i和n，18为中间的字符数）是“国际化”的简称.
-Ajax		|即“Asynchronous Javascript And XML”（异步JavaScript和XML），是指一种创建交互式网页应用的网页开发技术
+Jsp			|全名为`Java Server Pages`,是由Sun 公司倡导、许多公司参与一起建立的一种动态网页技术标准,参见 http://www.oracle.com/technetwork/java/javaee/jsp/index.html
+properties	|properties文件是java中的一种配置文件,主要用于表达配置信息,文件类型为*.properties,格式为文本文件,文件的内容是格式是"键=值"的格式
+I18n		|来源是英文单词 `internationalization` 的首末字符i和n,18为中间的字符数 ,是 `国际化` 的简称.
+Ajax		|即 `Asynchronous Javascript And XML`(异步JavaScript和XML),是指一种创建交互式网页应用的网页开发技术
 
  
-#2 特性介绍
+## 2. 特性介绍
 
-##2.1 支持皮肤切换
-内置26种皮肤 (需要引入feilong-pager.css),
-如果您的网站有自己特殊的样式，可以重新修改vm模板结构或者按照皮肤结构自定义css特殊的皮肤(建议选择后者)
-内置皮肤样式参见[附录部分](#user-content-81-内置皮肤样式说明  "8.1 内置皮肤样式说明")  
+1. 支持 `国际化`
 
-##2.2 支持自定义velocity分页模版
- 见[自定义vm部分](#user-content-82-默认的feilong-default-pagervm代码  "8.2 默认的feilong-default-pager.vm代码") 
+1. 支持 `Ajax` 分页,see <a href="#ajax">Ajax 分页使用步骤</a>
  
-##2.3 自动识别是否是forwoad 页面连接
+1. 分页页码,当前页码永远居中
+
+	![center](image/pager/1.png "center") 
+
+1. 内置页码输入文本框,支持快速跳转
+
+	如可实现以下功能:
+	![goto](image/pager/2.png "goto")
  
-##2.4 分页页码,当前页码永远居中
+1. 支持类似于淘宝最大分页码100 这样的控制
 
-![center](image/pager/1.png "center") 
+	如可实现以下功能:
+	
+	![maxsize](image/pager/3.png "maxsize")
+	
+	见参数 [maxShowPageNo](#user-content-52-optional-parameters) 
 
-##2.5 分页页码支持根据页码数字自动显示分页码个数
-见参数说明里面的 [maxIndexPages参数](#user-content-52-optional-parameters) 
+1. 分页页码支持根据页码数字动态显示页码个数
 
-##2.6 支持国际化
-since (1.0.5 new feature)
-
-##2.7 内置文本框页码输入快速跳转
-since (1.0.5 new feature)
-
-如可实现以下功能:
-![goto](image/pager/2.png "goto")
+	比如当当前页码是1001页显示6个页码,当当前页码是101,显示8个页码
  
-##2.8 支持类似于淘宝最大分页码100 这样的控制
-如 可实现以下功能:
+1. 自动识别是否是forwoad 连接
 
-![maxsize](image/pager/3.png "maxsize")
+1. 经过大型项目检验,通用严格的安全扫描测试
 
-见参数 [maxShowPageNo](#user-content-52-optional-parameters) (1.0.5 new feature)
+	Esprit,Nike,Underarmour,blanja等大型项目都有使用该标签,并通过严格的安全扫描测试
 
-##2.9 经过大型项目检验,通用严格的安全扫描测试
-Esprit,Nike,Underarmour,blanja等大型项目都有使用该标签,并通过严格的安全扫描测试
+1. 支持自定义velocity分页模版
 
-##2.10 支持Ajax分页
-since (1.4.0 new feature)
+	见[自定义vm部分](#user-content-82-默认的feilong-default-pagervm代码  "8.2 默认的feilong-default-pager.vm代码") 
 
- 
-#3 演示
+1. 支持皮肤切换
+
+	内置26种皮肤 (需要引入feilong-pager.css),
+	如果您的网站有自己特殊的样式,可以重新修改vm模板结构或者按照皮肤结构自定义css特殊的皮肤(建议选择后者)
+	内置皮肤样式参见[附录部分](#user-content-81-内置皮肤样式说明  "8.1 内置皮肤样式说明")  
+
+
+## 3. 演示
  
-##3.1 演示
- 示例: 
-当前页面路径
+### 3.1 演示
+
+示例: 当前页面路径
 
 ```XML
-
 	http://127.0.0.1:8088/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88 
 ```
+
 带皮肤的页面效果:
 
 ![result](image/pager/4.png "result")
  
-#4 跳转分页使用步骤
+## 4. 跳转分页使用步骤
  
-##4.1 步骤1.JSP引用自定义标签
+### 4.1 步骤1.JSP引用自定义标签
 
 ```XML
 
 	<%@ taglib prefix="feilongDisplay" uri="http://java.feilong.com/tags-display"%>
 ```
 
-##4.2 步骤2.JSP使用自定义标签
+### 4.2 步骤2.JSP使用自定义标签
 
-###4.2.1 精简参数写法
+#### 4.2.1 精简参数写法
 
 ```XML
 
@@ -95,7 +97,7 @@ since (1.4.0 new feature)
 
 此时其余参数缺省,均使用默认值
  
-###4.2.2 完整参数写法
+#### 4.2.2 完整参数写法
 
 ```XML
 
@@ -112,14 +114,14 @@ since (1.4.0 new feature)
 每个参数的含义,请参见下面参数表格部分
  
  
-#5 feilongDisplay:pager标签参数说明
+## 5. feilongDisplay:pager标签参数说明
 
-##5.1 Required Parameters:
+### 5.1 Required Parameters:
 参数	|说明	|类型	|Since	|默认值	|是否支持动态参数
 :---- | :---------|:---- | :---------| :---------| :---------
 count	|数据总数	|Integer	|1.0	|-	|true
  
-##5.2 Optional Parameters:
+### 5.2 Optional Parameters:
 
 
 参数	|说明	|类型	|Since	|默认值	|是否支持动态参数
@@ -132,13 +134,13 @@ maxIndexPages(deprecated)|最多显示多少个导航页码,<br>如果maxIndexPa
 locale					|国际化语言,支持 java.util.Locale 或 String 类型的实例	|Locale	|1.0.5	|request.getLocale()	|true
 charsetType				|url编码	|String	|1.0.5	|UTF-8	|true
 pagerHtmlAttributeName	|vm被解析出来的文本,会被存在在这个变量中,作用域为pageContext,以便重复使用,<br>比如某些页面,上面下面都要显示同样的分页,方便用户操作此外,此变量名称允许变更,以便实现,同一页页面不同功能的的分页.	|String	|1.0.5	|feilongPagerHtml	|true
-maxShowPageNo			|最多显示页数,(-1或者不设置,默认显示所有页数)类似于淘宝不管搜索东西多少,最多显示100页 这是一种折中的处理方式，空间换时间。 <br>数据查询越往后翻，对服务器的压力越大，速度越低，而且从业务上来讲商品质量也越差，所以就没有必要给太多了。<br>新浪微博的时间轴也只给出了10页，同样的折中处理。	|Integer	|1.0.5	|-1	|true
+maxShowPageNo			|最多显示页数,(-1或者不设置,默认显示所有页数)类似于淘宝不管搜索东西多少,最多显示100页 这是一种折中的处理方式,空间换时间。 <br>数据查询越往后翻,对服务器的压力越大,速度越低,而且从业务上来讲商品质量也越差,所以就没有必要给太多了。<br>新浪微博的时间轴也只给出了10页,同样的折中处理。	|Integer	|1.0.5	|-1	|true
 
-##5.3 关于locale
+### 5.3 关于locale
 
 locale,如果使用 `${requestScope['org.springframework.web.servlet.i18n.CookieLocaleResolver.LOCALE']}` 但是如果不切换语言那么取不到值
 
-### 5.3.1 临时方案:
+#### 5.3.1 临时方案:
 
 ```JAVA
 
@@ -151,7 +153,7 @@ locale,如果使用 `${requestScope['org.springframework.web.servlet.i18n.Cookie
 		.../>
 ```
 
-### 5.3.2 正常方案(使用 [feilong spring el](https://github.com/venusdrogon/feilong-spring "feilong spring el") ):
+#### 5.3.2 正常方案(使用 [feilong spring el](https://github.com/venusdrogon/feilong-spring "feilong spring el") ):
 
 注:since 1.7.2
 
@@ -165,7 +167,7 @@ locale,如果使用 `${requestScope['org.springframework.web.servlet.i18n.Cookie
 		.../>
 ```
 
-### 5.3.3 支持 String 类型的实例:
+#### 5.3.3 支持 String 类型的实例:
 
 注:since 1.7.2
 
@@ -178,15 +180,14 @@ locale,如果使用 `${requestScope['org.springframework.web.servlet.i18n.Cookie
 		locale="zh_CN" 
 		.../>
 ```
- 
- 
-#6 自定义velocity pager分页模板
 
-默认的velocity\feilong-default-pager.vm ,很大程度上已经包含了大部分需求功能，但是可能实际项目中有特殊的需求，因此可以使用自定义pager vm 模板
+## 6. 自定义velocity pager分页模板
+
+默认的velocity\feilong-default-pager.vm ,很大程度上已经包含了大部分需求功能,但是可能实际项目中有特殊的需求,因此可以使用自定义pager vm 模板
 
 在Pager vm模板中可以使用的参数有 6.1 PagerVMParam对象 以及 6.2 i18nMap对象 (国际化使用的文案)
  
-##6.1 PagerVMParam对象
+### 6.1 PagerVMParam对象
 
 变量名称	|说明	|类型	|since	|示例数据
 :---- 			| :---------|:---- | :---------| :---------
@@ -204,19 +205,21 @@ lastUrl			|最后一页的链接	|String	|1.0	|/pager?page=1000&name=%E9%A3%9E%E
 hrefUrlTemplate	|链接的模板,以便前端js替换	|	|1.0	|/pager?page=-8888888&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
 startIteratorIndex	|开始迭代索引编号	|int	|1.0	|7
 endIteratorIndex	|结束迭代索引编号	|int	|1.0	|9
-iteratorIndexMap	|循环 迭代索引map key是编号，value 是页面链接	|LinkedHashMap<Integer, String>	|1.0	|"7": "/pager?page=7&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",<br>"8": "/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",<br>"9": "/pager?page=9&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88"
+iteratorIndexMap	|循环 迭代索引map key是编号,value 是页面链接	|LinkedHashMap<Integer, String>	|1.0	|"7": "/pager?page=7&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",<br>"8": "/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",<br>"9": "/pager?page=9&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88"
 pageParamName		|分页参数名称	|String	|1.0.6	|pageNo
 pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate":             {<br>"href": "/pager?page=-88888888&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",<br>"templateValue": -88888888<br>},
 
  
-##6.2 i18nMap对象 (国际化使用的文案)
-将messages/feilong-pager.properties配置文件的key和value转成了i18nMap对象，可以在vm模板中直接使用配置文件中的参数
+### 6.2 i18nMap对象 (国际化使用的文案)
+将messages/feilong-pager.properties配置文件的key和value转成了i18nMap对象,可以在vm模板中直接使用配置文件中的参数
 
 示例参见 8.3.messages/feilong-pager.properties
  
-#7 Ajax分页使用步骤
+<a name="ajax"></a>
 
-##7.1 步骤1 JS发送Ajax分页请求
+## 7 Ajax分页使用步骤
+
+### 7.1 步骤1 JS发送Ajax分页请求
 
 ```JAVASCRIPT
 
@@ -243,7 +246,7 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 
 ```
 
-##7.2 步骤2 Controller接收请求并处理
+### 7.2 步骤2 Controller接收请求并处理
 
 ```JAVA
 
@@ -321,7 +324,7 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 
 上面方法中,关键参数是  `PagerType.NO_REDIRECT`,标识渲染出来的html代码不需要跳转
 
-##7.3 步骤3 解析Ajax返回结果
+### 7.3 步骤3 解析Ajax返回结果
 拿到Ajax 返回结果后, 你可以使用 
     
 ```javascript 
@@ -333,14 +336,14 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 将分页结果内容渲染到某div 或者p标签容器内
 
  
-##7.4 原理解析
+### 7.4 原理解析
 当`PagerType` 参数类型设置为  `PagerType.NO_REDIRECT` ,解析出来的分页的链接将使用 `javascript:void(0);` 替代
 
 下面是渲染出来的html
 
 ![render](image/pager/5.png "render")
 
-##7.5 步骤4 点击页码,取到分页码值发送新的Ajax请求
+### 7.5 步骤4 点击页码,取到分页码值发送新的Ajax请求
 当点击分页码,需要取到分页码的数值,发送新的Ajax请求到controller,可以在上面的原理图中看出,每个非当前页码上的A标签均有一个`pageNoValue`自定义属性,因此,你可以使用下面的方式取到该值,发送新页码Ajax请求:
 
 ```javascript
@@ -351,7 +354,7 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 	
 ```
   
-##7.6 关于自定义Ajax velocity/pdp-pager-for-comment.vm 分页模板
+### 7.6 关于自定义Ajax velocity/pdp-pager-for-comment.vm 分页模板
 
 ```JAVA
 
@@ -402,9 +405,9 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 	#end
 ```
  
-#8 附录
+## 8 附录
 
-##8.1 内置皮肤样式说明
+### 8.1 内置皮肤样式说明
 如:
 
 ```CSS
@@ -425,7 +428,7 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 ![css](image/pager/6.png "css")
  
  
-##8.2 默认的feilong-default-pager.vm代码
+### 8.2 默认的feilong-default-pager.vm代码
 
 ```JAVA
 
@@ -438,7 +441,6 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 	    	pagerVMParam	:	包含各种显示数字/链接 参数
 	    	i18nMap			:	包含国际化信息
 		
-	    @author <a href="mailto:venusdrogon@163.com">金鑫</a>
 	    @version 1.0.0 2010-2-3 下午01:03:14
 	    @version 1.0.5 May 3, 2014 1:44:08 PM
 	    @since 1.0.0
@@ -518,6 +520,6 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 	</script>
 ```
 
-##8.3 messages/feilong-pager.properties
+### 8.3 messages/feilong-pager.properties
  
 ![i18n](image/pager/7.png "i18n")
