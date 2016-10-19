@@ -1,3 +1,5 @@
+在web应用中,分页是常用的功能,并且分为 普通的`跳转分页`(参见 <a href="feilongDisplay-pager">跳转分页</a>), 以及本文要提到的`ajax 分页`
+
 ## 1 Ajax分页使用步骤
 
 ### 1.1 步骤1 JS发送Ajax分页请求
