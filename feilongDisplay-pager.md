@@ -39,7 +39,7 @@
 	
 	![maxsize](image/pager/3.png "maxsize")
 	
-	见参数 [maxShowPageNo](#user-content-52-optional-parameters) 
+	见参数 <a href="#maxShowPageNo">maxShowPageNo</a>
 
 1. `分页页码`支持根据页码数字`动态显示`页码个数
 
