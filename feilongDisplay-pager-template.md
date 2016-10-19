@@ -105,10 +105,10 @@ feilong pager 默认使用的 `feilong-taglib` jar 里面的 `velocity/feilong-d
 
 ## 2. 自定义 velocity pager分页模板
 
-在Pager vm模板中可以使用的参数有:
+有些时候,需要我们定制模板,我们可以在Pager vm模板中使用以下参数:
 
-- 2.1 <a href="#PagerVMParam">PagerVMParam对象</a> 
-- 2.2 <a href="#i18nMap">i18nMap对象 (国际化使用的文案)</a>
+- <a href="#PagerVMParam">PagerVMParam对象</a> 
+- <a href="#i18nMap">i18nMap对象 (国际化使用的文案)</a>
 
 <a name="PagerVMParam"></a>
 ### 2.1 PagerVMParam 对象
