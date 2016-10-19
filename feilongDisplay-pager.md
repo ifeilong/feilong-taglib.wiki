@@ -121,6 +121,8 @@
 
 ## 5. 标签参数概览
 
+![](http://i.imgur.com/N6IfOl2.png)
+
 ### 5.1 Required Parameters(必需参数):
 
 参数	|说明	|类型	|Since	|默认值	
@@ -147,6 +149,22 @@ count	|数据总数	|Integer	|1.0	|-
 ### 6.1 count
 
 数据总数,(必需参数)
+
+> 我现在有 10000 条数据, 怎么做个简单的分页?
+
+分页标签中,count 是数据总数,是必须参数
+
+```JAVA
+
+<feilongDisplay:pager count="10000" />
+
+```
+
+显示效果:
+
+![](http://i.imgur.com/UKozhKj.png)
+
+
 
 <a name="pageSize"></a>
 ### 6.2 pageSize
