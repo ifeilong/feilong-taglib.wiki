@@ -1,4 +1,9 @@
-在web应用中,分页是常用的功能,并且分为 普通的`跳转分页`(参见 <a href="feilongDisplay-pager">跳转分页</a>), 以及本文要提到的`ajax 分页`
+在web应用中,分页是常用的功能,并且分为:
+
+1. 普通的`跳转分页`(参见 <a href="feilongDisplay-pager">跳转分页</a>), 
+1. 本文要提到的`ajax 分页`
+
+下面我们在介绍下,如何使用 `feilong-taglib` jar 来实现ajax 分页的功能
 
 ## 1. 示例实现:
 
@@ -7,7 +12,6 @@
 ![](http://i.imgur.com/Tcd65ia.png)
 
 当点击页码的时候,显示的数据和页码要局部刷新,而页面不跳转
-
 
 ## 2 Ajax分页使用步骤
 
