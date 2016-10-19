@@ -165,11 +165,24 @@ count	|数据总数	|Integer	|1.0	|-
 ![](http://i.imgur.com/UKozhKj.png)
 
 
-
 <a name="pageSize"></a>
 ### 6.2 pageSize
 
 每一页显示多少个数据,默认 `20`
+
+> 我现在有 10000 条数据, 每页48条数据,怎么做?
+
+你可以设置 `pageSize` 属性
+
+```JAVA
+
+<feilongDisplay:pager count="10000" pageSize="48" />
+
+```
+
+显示效果:
+
+![](http://i.imgur.com/eJzom85.png)
 
 <a name="locale"></a>
 
