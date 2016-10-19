@@ -8,7 +8,7 @@ feilong pager 默认使用的 `feilong-taglib` jar 里面的 `velocity/feilong-d
 
 内容如下:
 
-```Velocity
+```properties
 
 	#**
 	    这是个示例或者默认的模板,通过这个模板,可以看到哪些变量可以使用
