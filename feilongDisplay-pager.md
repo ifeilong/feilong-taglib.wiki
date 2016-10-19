@@ -460,11 +460,11 @@ url编码(默认是 `utf-8`)
 	#end
 ```
 
-## 7. 自定义velocity pager分页模板
+## 8. 自定义velocity pager分页模板
 
 在Pager vm模板中可以使用的参数有 6.1 PagerVMParam对象 以及 6.2 i18nMap对象 (国际化使用的文案)
 
-### 7.1 PagerVMParam对象
+### 8.1 PagerVMParam对象
 
 变量名称	|说明	|类型	|since	|示例数据
 :---- 			| :---------|:---- | :---------| :---------
@@ -487,14 +487,14 @@ pageParamName		|分页参数名称	|String	|1.0.6	|pageNo
 pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate":             {<br>"href": "/pager?page=-88888888&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",<br>"templateValue": -88888888<br>},
 
  
-### 7.2 i18nMap对象 (国际化使用的文案)
+### 8.2 i18nMap对象 (国际化使用的文案)
 将messages/feilong-pager.properties配置文件的key和value转成了i18nMap对象,可以在vm模板中直接使用配置文件中的参数
 
 示例参见 8.3.messages/feilong-pager.properties
  
-## 8 附录
+## 9 附录
 
-### 8.1 内置皮肤样式说明
+### 9.1 内置皮肤样式说明
 如:
 
 ```CSS
@@ -515,7 +515,7 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 ![css](image/pager/6.png "css")
  
  
-### 8.2 默认的feilong-default-pager.vm代码
+### 9.2 默认的feilong-default-pager.vm代码
 
 ```JAVA
 
@@ -607,9 +607,9 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 	</script>
 ```
 
-### 8.3 messages/feilong-pager.properties
+### 9.3 messages/feilong-pager.properties
  
 ![i18n](image/pager/7.png "i18n")
 
-## 9.参考 
+## 10.参考 
 - http://docs.spring.io/spring/docs/current/spring-framework-reference/html/expressions.html
