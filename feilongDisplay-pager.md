@@ -146,9 +146,7 @@ count	|数据总数	|Integer	|1.0	|-
 ## 6.标签参数详细说明
 
 <a name="count"></a>
-### 6.1 count
-
-数据总数,(必需参数)
+### 6.1 count 数据总数,(必需参数)
 
 > 我现在有 10000 条数据, 怎么做个简单的分页?
 
@@ -166,9 +164,7 @@ count	|数据总数	|Integer	|1.0	|-
 
 
 <a name="pageSize"></a>
-### 6.2 pageSize
-
-每一页显示多少个数据,默认 `20`
+### 6.2 pageSize 每一页显示多少个数据,默认 `20`
 
 > 我现在有 10000 条数据, 每页48条数据,怎么做?
 
@@ -186,9 +182,7 @@ count	|数据总数	|Integer	|1.0	|-
 
 <a name="locale"></a>
 
-### 6.3 locale 参数
-
-国际化语言,支持 `java.util.Locale` 或 String 类型的实例
+### 6.3 locale 参数 国际化语言,支持 `java.util.Locale` 或 String 类型的实例
 
 #### 6.3.1 String 类型的示例:
 
