@@ -43,23 +43,23 @@
 
 1. `分页页码`支持根据页码数字`动态显示`页码个数
 
-	比如当当前页码是1001页显示6个页码,当当前页码是101,显示8个页码
+	比如当当前页码是1001页显示6个页码,当当前页码是101,显示8个页码,见参数 <a href="#dynamicNavigationPageNumberConfig">dynamicNavigationPageNumberConfig</a>
  
 1. 自动识别是否是forwoad 连接
 
-1. 经过大型项目检验,通用严格的安全扫描测试
-
-	Esprit,Nike,Underarmour,blanja等大型项目都有使用该标签,并通过严格的安全扫描测试
-
 1. 支持自定义velocity分页模版
 
-	见[自定义vm部分](#user-content-82-默认的feilong-default-pagervm代码  "8.2 默认的feilong-default-pager.vm代码") 
+	见参数 <a href="#vmPath">vmPath</a>
 
 1. 支持皮肤切换
 
 	内置26种皮肤 (需要引入feilong-pager.css),
 	如果您的网站有自己特殊的样式,可以重新修改vm模板结构或者按照皮肤结构自定义css特殊的皮肤(建议选择后者)
 	内置皮肤样式参见[附录部分](#user-content-81-内置皮肤样式说明  "8.1 内置皮肤样式说明")  
+
+1. 经过大型项目检验,通用严格的安全扫描测试
+
+	Esprit,Nike,Underarmour,blanja,speedo 等大型项目都有使用该标签,并通过严格的安全扫描测试
 
 ## 3. 演示
  
