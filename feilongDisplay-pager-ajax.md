@@ -3,7 +3,7 @@
 1. 普通的`跳转分页`(参见 <a href="feilongDisplay-pager">跳转分页</a>), 
 1. 本文要提到的`ajax 分页`
 
-下面我们在介绍下,如何使用 `feilong-taglib` jar 来实现ajax 分页的功能
+下面我们介绍下,如何使用 `feilong-taglib` jar 来实现ajax 分页的功能
 
 ## 1. 示例实现:
 
@@ -13,7 +13,7 @@
 
 当点击页码的时候,显示的数据和页码要局部刷新,而页面不跳转
 
-## 2 Ajax分页使用步骤
+## 2. Ajax分页实现步骤
 
 ### 2.1 步骤1 JS发送Ajax分页请求
 
@@ -46,9 +46,9 @@
 
 ```JAVA
 
-    @ClientCache(value = TimeInterval.SECONDS_PER_MINUTE * 30)
-    @ResponseBody
+    @ClientCache(value = TimeInterval.SECONDS_PER_MINUTE * 30) // 30分钟客户端 缓存
     @RequestMapping(value={"/item/commentAjax/{itemId}.json"},method=RequestMethod.POST,headers= HEADER_WITH_AJAX_SPRINGMVC)
+    @ResponseBody
     public CommentPagerAndContent doHandler2(@PathVariable("itemId") Long itemId,HttpServletRequest request){
         Pagination<RateCommand> rateCommandPagination = getRateCommandPagination(itemId, request);
         if (Validator.isNullOrEmpty(rateCommandPagination)){
@@ -132,6 +132,7 @@
 将分页结果内容渲染到某div 或者p标签容器内
 
 ### 2.4 原理解析
+
 当`PagerType` 参数类型设置为  `PagerType.NO_REDIRECT` ,解析出来的分页的链接将使用 `javascript:void(0);` 替代
 
 下面是渲染出来的html

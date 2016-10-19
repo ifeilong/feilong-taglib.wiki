@@ -278,35 +278,7 @@ url编码(默认是 `utf-8`)
 
 ## 8. 自定义velocity pager分页模板
 
-在Pager vm模板中可以使用的参数有 6.1 PagerVMParam对象 以及 6.2 i18nMap对象 (国际化使用的文案)
-
-### 8.1 PagerVMParam对象
-
-变量名称	|说明	|类型	|since	|示例数据
-:---- 			| :---------|:---- | :---------| :---------
-totalCount		|数据总数	|int	|1.0	|1024
-skin			|设定的皮肤	|String	|1.0	|digg
-currentPageNo	|当前页码	|int	|1.0	|12
-allPageNo		|总页数	|int	|1.0	|103
-prePageNo		|上一页页码	|int	|1.4.0	|11
-nextPageNo		|下一页页码	|int	|1.4.0	|13
-pagerType		|分页类型	|PagerType	|1.4.0	|REDIRECT
-preUrl			|上一页链接	|String	|1.0	|/pager?page=7&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
-nextUrl			|下一页链接	|String	|1.0	|/pager?page=9&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
-firstUrl		|第一页的链接	|String	|1.0	|/pager?page=1&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
-lastUrl			|最后一页的链接	|String	|1.0	|/pager?page=1000&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
-hrefUrlTemplate	|链接的模板,以便前端js替换	|	|1.0	|/pager?page=-8888888&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
-startIteratorIndex	|开始迭代索引编号	|int	|1.0	|7
-endIteratorIndex	|结束迭代索引编号	|int	|1.0	|9
-iteratorIndexMap	|循环 迭代索引map key是编号,value 是页面链接	|LinkedHashMap<Integer, String>	|1.0	|"7": "/pager?page=7&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",<br>"8": "/pager?page=8&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",<br>"9": "/pager?page=9&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88"
-pageParamName		|分页参数名称	|String	|1.0.6	|pageNo
-pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate":             {<br>"href": "/pager?page=-88888888&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",<br>"templateValue": -88888888<br>},
-
- 
-### 8.2 i18nMap对象 (国际化使用的文案)
-将messages/feilong-pager.properties配置文件的key和value转成了i18nMap对象,可以在vm模板中直接使用配置文件中的参数
-
-示例参见 8.3.messages/feilong-pager.properties
+参见 <a href="feilongDisplay-pager-template">自定义velocity pager分页模板</a>
  
 ## 9 附录
 
@@ -329,103 +301,7 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
  下图是内置皮肤 默认样式,您可以指定皮肤名字使用
 
 ![css](image/pager/6.png "css")
- 
- 
-### 9.2 默认的feilong-default-pager.vm代码
 
-```JAVA
-
-	#**
-	    这是个示例或者默认的模板,通过这个模板,可以看到哪些变量可以使用
-	    每个商城可以使用这个模板,也可以自定义模板来使用
-		
-		该VM 可以取到两个变量:
-		
-	    	pagerVMParam	:	包含各种显示数字/链接 参数
-	    	i18nMap			:	包含国际化信息
-		
-	    @version 1.0.0 2010-2-3 下午01:03:14
-	    @version 1.0.5 May 3, 2014 1:44:08 PM
-	    @since 1.0.0
-	*#
-	<div class="div_feilongPager ${pagerVMParam.skin}" style="text-align:left">
-		##总数
-		<span class="span_pagerInfo">${i18nMap.get('feilong-pager.text.totalCount')}${pagerVMParam.totalCount}</span>
-		##当前第${pagerVMParam.currentPageNo}页/共${pagerVMParam.allPageNo}页
-		<span class="span_pagerInfo" title="${i18nMap.get('feilong-pager.text.current')}${pagerVMParam.currentPageNo}${i18nMap.get('feilong-pager.text.pager')}/${i18nMap.get('feilong-pager.text.total')}${pagerVMParam.allPageNo}${i18nMap.get('feilong-pager.text.pager')}">${pagerVMParam.currentPageNo}/${pagerVMParam.allPageNo}</span>
-	
-	##第一页不显示首页和上一页
-	#if(1 != ${pagerVMParam.currentPageNo})
-		<a pageNoValue="${pagerVMParam.prePageNo}" title="${i18nMap.get('feilong-pager.text.goto.pre')}" href="${pagerVMParam.preUrl}">${i18nMap.get('feilong-pager.text.prev')}</a>
-	    ##// 如果导航编号里面没有首页 则添加首页
-		##// 导航里面 是否有第一页, 如果从开始1索引 则已经包含的首页包含
-		
-		#if (${pagerVMParam.startIteratorIndex} != 1)
-			<a pageNoValue="1" title="${i18nMap.get('feilong-pager.text.goto.first')}" href="${pagerVMParam.firstUrl}">1</a>
-		#end
-	#end
-	
-	##开始迭代索引不等于1,并且开始迭代索引不等于2,显示3点
-	#if (${pagerVMParam.startIteratorIndex} != 1 && ${pagerVMParam.startIteratorIndex} != 2)
-		<span class="color_666">...</span>
-	#end
-	
-	##循环所有的页码 显示导航编号
-	#foreach( ${entry} in ${pagerVMParam.iteratorIndexMap.entrySet()} )
-		##当前 直接是数字编号
-	    #if(${entry.key}==${pagerVMParam.currentPageNo})
-			<span class="current">${entry.key}</span>
-	    #else
-			##不是当前页面
-			<a pageNoValue="${entry.key}" title="${i18nMap.get('feilong-pager.text.goto')}${entry.key}${i18nMap.get('feilong-pager.text.pager')}" href="${entry.value}">${entry.key}</a>
-	    #end
-	#end
-	
-	##如果最后一个迭代索引不等于总页数,且最后一个迭代索引不等于总也是-1,那么 显示3点
-	#set($allPageNoTo1=${pagerVMParam.allPageNo} - 1)
-	#if (${pagerVMParam.endIteratorIndex} != ${pagerVMParam.allPageNo} && ${pagerVMParam.endIteratorIndex} != $allPageNoTo1)
-		<span class="color_666">...</span>
-	#end
-	
-	##最后一页不显示下一页和末页
-	#if(${pagerVMParam.allPageNo}!=${pagerVMParam.currentPageNo})
-		## 如果导航编号里面没有尾页 则添加尾页
-		##导航里面是否有最后一页, 如果结束的位置是allPageNo 则已经包含的尾页
-		#if(${pagerVMParam.endIteratorIndex} != ${pagerVMParam.allPageNo})
-			##跳转到最后一页
-			<a pageNoValue="$!{pagerVMParam.allPageNo}" title="${i18nMap.get('feilong-pager.text.goto.last')}" href="${pagerVMParam.lastUrl}">$!{pagerVMParam.allPageNo}</a>
-		#end
-	
-		##跳转到下一页
-		<a pageNoValue="${pagerVMParam.nextPageNo}" title="${i18nMap.get('feilong-pager.text.goto.next')}" href="${pagerVMParam.nextUrl}">${i18nMap.get('feilong-pager.text.next')}</a>
-	#end
-	
-		<input type="text" value="${pagerVMParam.currentPageNo}" class="feilongGotoInput" pagerUrlTemplateHref="${pagerVMParam.pagerUrlTemplate.href}" templateValue="${pagerVMParam.pagerUrlTemplate.templateValue}" pageParamName="${pagerVMParam.pageParamName}"/>/${pagerVMParam.allPageNo}<button value="go">Go</button>
-	</div>
-	
-	<script type="text/javascript">
-	    $(function() {
-		##回车事件
-			$(".feilongGotoInput").keydown( function() { 
-				if (event.keyCode == 13) { 
-	    			var pageNoValue=$(this).val();
-					if(""!=pageNoValue&&pageNoValue>0){
-					
-						var templateValue=$(this).attr("templateValue");
-						var pageParamName=$(this).attr("pageParamName");
-						var pagerUrlTemplateHref=$(this).attr("pagerUrlTemplateHref");
-						
-	    				location.href=pagerUrlTemplateHref.replace(pageParamName+"="+templateValue,pageParamName+"="+pageNoValue);
-					}
-				}
-			});
-	});
-	</script>
-```
-
-### 9.3 messages/feilong-pager.properties
- 
-![i18n](image/pager/7.png "i18n")
 
 ## 10.参考 
 - http://docs.spring.io/spring/docs/current/spring-framework-reference/html/expressions.html
