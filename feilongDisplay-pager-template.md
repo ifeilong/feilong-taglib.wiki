@@ -107,11 +107,13 @@ feilong pager 默认使用的 `feilong-taglib` jar 里面的 `velocity/feilong-d
 
 有些时候,需要我们定制模板,我们可以在Pager vm模板中使用以下参数:
 
-- <a href="#PagerVMParam">PagerVMParam对象</a> 
-- <a href="#i18nMap">i18nMap对象 (国际化使用的文案)</a>
+- <a href="#PagerVMParam">PagerVMParam 对象</a>,属性名字 `pagerVMParam`
+- <a href="#i18nMap">i18nMap对象 (国际化使用的文案)</a>,属性名字 `i18nMap`
 
 <a name="PagerVMParam"></a>
 ### 2.1 PagerVMParam 对象
+
+对象类型 : `com.feilong.taglib.display.pager.command.PagerVMParam`
 
 变量名称	|说明	|类型	|since	|示例数据
 :---- 			| :---------|:---- | :---------| :---------
