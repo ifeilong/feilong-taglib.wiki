@@ -1,8 +1,17 @@
 在web应用中,分页是常用的功能,并且分为 普通的`跳转分页`(参见 <a href="feilongDisplay-pager">跳转分页</a>), 以及本文要提到的`ajax 分页`
 
-## 1 Ajax分页使用步骤
+## 1. 示例实现:
 
-### 1.1 步骤1 JS发送Ajax分页请求
+参见地址: https://www.speedo.com.cn/offlineStore/storeList.htm/
+
+![](http://i.imgur.com/Tcd65ia.png)
+
+当点击页码的时候,显示的数据和页码要局部刷新,而页面不跳转
+
+
+## 2 Ajax分页使用步骤
+
+### 2.1 步骤1 JS发送Ajax分页请求
 
 ```JAVASCRIPT
 
@@ -29,7 +38,7 @@
 
 ```
 
-### 1.2 步骤2 Controller接收请求并处理
+### 2.2 步骤2 Controller接收请求并处理
 
 ```JAVA
 
@@ -107,7 +116,7 @@
 
 上面方法中,关键参数是  `PagerType.NO_REDIRECT`,标识渲染出来的html代码不需要跳转
 
-### 1.3 步骤3 解析Ajax返回结果
+### 2.3 步骤3 解析Ajax返回结果
 拿到Ajax 返回结果后, 你可以使用 
     
 ```javascript 
@@ -118,14 +127,14 @@
 
 将分页结果内容渲染到某div 或者p标签容器内
 
-### 1.4 原理解析
+### 2.4 原理解析
 当`PagerType` 参数类型设置为  `PagerType.NO_REDIRECT` ,解析出来的分页的链接将使用 `javascript:void(0);` 替代
 
 下面是渲染出来的html
 
 ![render](image/pager/5.png "render")
 
-### 1.5 步骤4 点击页码,取到分页码值发送新的Ajax请求
+### 2.5 步骤4 点击页码,取到分页码值发送新的Ajax请求
 当点击分页码,需要取到分页码的数值,发送新的Ajax请求到controller,可以在上面的原理图中看出,每个非当前页码上的A标签均有一个`pageNoValue`自定义属性,因此,你可以使用下面的方式取到该值,发送新页码Ajax请求:
 
 ```javascript
@@ -136,7 +145,7 @@
 	
 ```
 
-## 2. 关于自定义Ajax velocity/pdp-pager-for-comment.vm 分页模板
+## 3. 关于自定义Ajax velocity/pdp-pager-for-comment.vm 分页模板
 
 ```JAVA
 
