@@ -113,7 +113,7 @@ feilong pager 默认使用的 `feilong-taglib` jar 里面的 `velocity/feilong-d
 <a name="PagerVMParam"></a>
 ### 2.1 PagerVMParam 对象
 
-对象类型 : `com.feilong.taglib.display.pager.command.PagerVMParam`
+对象类型 : <a href="https://github.com/venusdrogon/feilong-taglib/blob/master/src/main/java/com/feilong/taglib/display/pager/command/PagerVMParam.java">`com.feilong.taglib.display.pager.command.PagerVMParam`</a>
 
 变量名称	|说明	|类型	|since	|示例数据
 :---- 			| :---------|:---- | :---------| :---------
@@ -123,7 +123,7 @@ currentPageNo	|当前页码	|int	|1.0	|12
 allPageNo		|总页数	|int	|1.0	|103
 prePageNo		|上一页页码	|int	|1.4.0	|11
 nextPageNo		|下一页页码	|int	|1.4.0	|13
-pagerType		|分页类型	|PagerType	|1.4.0	|REDIRECT
+pagerType		|分页类型	|PagerType	|1.4.0	|`REDIRECT`
 preUrl			|上一页链接	|String	|1.0	|/pager?page=7&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
 nextUrl			|下一页链接	|String	|1.0	|/pager?page=9&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
 firstUrl		|第一页的链接	|String	|1.0	|/pager?page=1&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88
