@@ -267,7 +267,7 @@ url编码(默认是 `utf-8`)
 <a name="skin"></a>
 ### 6.10 skin
 
-皮肤,默认 `digg`
+皮肤,默认 `digg` ,详细参见 <a href="feilongDisplay-pager-skin">皮肤</a>
 
 
 <a name="ajax"></a>
@@ -280,28 +280,5 @@ url编码(默认是 `utf-8`)
 
 参见 <a href="feilongDisplay-pager-template">自定义velocity pager分页模板</a>
  
-## 9 附录
-
-### 9.1 内置皮肤样式说明
-如:
-
-```CSS
-
-	div.digg a                  {border:1px solid #aad;padding:2px 5px;margin:2px;color:#009;text-decoration:none}
-	div.digg a:link             {color:#009;}
-	div.digg a:visited          {color:#009;}
-	div.digg a:hover            {border:1px solid #009;color:#000;}
-	div.digg a:active           {border:1px solid #009;color:#000;}
-	div.digg span.current       {border:1px solid #009;padding:2px 5px;margin:2px;font-weight:bold;color:#fff;background:#009}
-	div.digg span.disabled      {border:1px solid #999;padding:2px 5px;margin:2px;color:#777;}
-```
-
- 其中 `digg`是 皮肤名称,你也可以根据这样的层级结构,建个自己的皮肤
- 
- 下图是内置皮肤 默认样式,您可以指定皮肤名字使用
-
-![css](image/pager/6.png "css")
-
-
-## 10.参考 
+## 9.参考 
 - http://docs.spring.io/spring/docs/current/spring-framework-reference/html/expressions.html
