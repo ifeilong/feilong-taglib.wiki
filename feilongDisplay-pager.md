@@ -316,7 +316,7 @@ vm被解析出来的文本,会被存在在这个变量中,作用域为 `pageCont
 ![](http://i.imgur.com/EgLJY9x.png)
 
 
-<a name="charsetTypepageParamName"></a>
+<a name="charsetType"></a>
 ### 6.6 charsetType
 
 url编码(默认是 `utf-8`),主要是处理 url 参数编码
@@ -359,13 +359,10 @@ url编码(默认是 `utf-8`),主要是处理 url 参数编码
 
 ![](http://i.imgur.com/rVmlZ2e.png)
 
-
-
 <a name="skin"></a>
 ### 6.10 skin
 
 皮肤,默认 `digg` ,详细参见 <a href="feilongDisplay-pager-skin">皮肤</a>
-
 
 <a name="ajax"></a>
 
