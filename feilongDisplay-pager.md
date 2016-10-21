@@ -121,13 +121,13 @@
 
 ## 5. 标签参数概览
 
-![](http://i.imgur.com/N6IfOl2.png)
+![](http://i.imgur.com/1sGZsdM.png)
 
 ### 5.1 Required Parameters(必需参数):
 
 参数	|说明	|类型	|Since	|默认值	
 :---- | :---------|:---- | :---------| :---------
-count	|数据总数	|Integer	|1.0	|-	
+<a href="#count">count</a>	|数据总数	|Integer	|1.0	|-	
  
 ### 5.2 Optional Parameters(可选参数):
 
@@ -146,7 +146,7 @@ count	|数据总数	|Integer	|1.0	|-
 ## 6.标签参数详细说明
 
 <a name="count"></a>
-### 6.1 count 数据总数,(必需参数)
+### 6.1 count 数据总数 (必需参数)
 
 > 我现在有 10000 条数据, 怎么做个简单的分页?
 
@@ -180,21 +180,58 @@ count	|数据总数	|Integer	|1.0	|-
 
 ![](http://i.imgur.com/eJzom85.png)
 
+<a name="maxShowPageNo"></a>
+
+### 6.3 maxShowPageNo 显示最大的页码数
+
+> 我在淘宝,不管搜索东西多少,最多显示100页 ,怎么做呢?
+> ![maxsize](image/pager/3.png "maxsize")
+
+你可以使用 `maxShowPageNo` 参数,显示最大的页码数,(-1或者不设置,默认 `-1 `显示所有页数). 
+
+
+```JAVA
+
+<feilongDisplay:pager count="10000" pageSize="48" maxShowPageNo="100" />
+
+```
+
+显示效果:
+
+![](http://i.imgur.com/swRDt47.png)
+
+**说明:**
+
+	目前很多网站都有最多分页数,这是一种折中的处理方式,空间换时间.
+	数据查询越往后翻,对服务器的压力越大,速度越低,而且从业务上来讲商品质量也越差,所以就没有必要给太多了.
+	新浪微博的时间轴也只给出了10页,同样的折中处理. 
+
 <a name="locale"></a>
 
 ### 6.3 locale 参数 国际化语言,支持 `java.util.Locale` 或 String 类型的实例
+
+> 默认分页显示的提示以及文字都是中文的,我现在有英文网站,需要显示英文,怎么办?
+
+你可以使用 `locale` 参数,值可以是字符串,比如 en_US,也可以是 `java.util.Locale`对象
 
 #### 6.3.1 String 类型的示例:
 
 注:since `1.7.2`
 
 ```JAVA
-	<feilongDisplay:pager 
-		...
-		locale="zh_CN" 
-		.../>
+
+<feilongDisplay:pager count="10000" locale="en_US" />
+
 ```
-#### 6.3.2 `spring-mvc` 中使用的问题
+
+显示效果:
+
+![](http://i.imgur.com/GzoKmlf.png)
+
+显示的文案,可以通过修改资源文件来修改 ,参见 <a href="feilongDisplay-pager-template#properties">feilong-pager.properties</a>
+
+
+#### 6.3.2 `java.util.Locale` 对象 ,`spring-mvc` 中使用的问题
 
 ##### 6.3.2.1 背景:
 
@@ -206,7 +243,7 @@ count	|数据总数	|Integer	|1.0	|-
 
 ##### 6.3.2.2 临时方案:
 
-在每个标签上方,使用 `spel` 表达式(参见 http://docs.spring.io/spring/docs/current/spring-framework-reference/html/expressions.html),获得当前的网站语言
+在每个标签上方,使用 `spel` 表达式(参见 http://docs.spring.io/spring/docs/current/spring-framework-reference/html/expressions.html ),获得当前的网站语言
 
 示例:
 
@@ -243,31 +280,50 @@ count	|数据总数	|Integer	|1.0	|-
 
 url分页页码参数,默认 `pageNo`
 
+即用来控制url里面的分页页码参数名字,如下图,通常不需要修改
+
+![](http://i.imgur.com/zikswj7.png)
+
 <a name="pagerHtmlAttributeName"></a>
 ### 6.5 pagerHtmlAttributeName
 
-vm被解析出来的文本,会被存在在这个变量中,作用域为pageContext,以便重复使用, 默认值 `feilongPagerHtml`
+vm被解析出来的文本,会被存在在这个变量中,作用域为 `pageContext`,以便重复使用, 默认值 `feilongPagerHtml`
+
+如果一个页面有两块地方需要显示相同的分页, 并且是一模一样的结果, 那么第二块地方你不需要再次使用`<feilongDisplay:pager ...>` 标签,可以直接使用上面的标签的结果(存储在 `pageContext` 作用域)
+
+示例:
+
+```JAVA
+	<dt>&lt;feilongDisplay:pager count="10000" charsetType="utf-8" maxShowPageNo="100" pageParamName="page" pageSize="10" locale="${locale}"
+		vmPath="velocity/feilong-default-pager.vm" pagerHtmlAttributeName="feilongPagerHtml1" dynamicNavigationPageNumberConfig="1000=6&100=8&1=10" skin="meneame" /></dt>
+	<dd>
+		<feilongDisplay:pager count="10000" charsetType="utf-8" maxShowPageNo="100" pageParamName="page" pageSize="10" locale="${locale}"
+			vmPath="velocity/feilong-default-pager.vm" pagerHtmlAttributeName="feilongPagerHtml1" dynamicNavigationPageNumberConfig="1000=6&100=8&1=10" skin="meneame" />
+	</dd>
+
+	<dt>\${feilongPagerHtml1}</dt>
+	<dd>${feilongPagerHtml1 }</dd>
+
+	<dt>&lt;%=feilongPagerHtml1%></dt>
+	<dd><%=feilongPagerHtml1%></dd>
+```
+
+
+显示效果:
+
+![](http://i.imgur.com/EgLJY9x.png)
+
 
 ### 6.6 charsetType
 
-url编码(默认是 `utf-8`)
-
-<a name="maxShowPageNo"></a>
-
-### 6.7 maxShowPageNo
-
-显示最大的页码数,(-1或者不设置,默认 `-1 `显示所有页数). 
-
-比如淘宝,不管搜索东西多少,最多显示100页 
-
-这是一种折中的处理方式,空间换时间.
-数据查询越往后翻,对服务器的压力越大,速度越低,而且从业务上来讲商品质量也越差,所以就没有必要给太多了.
-新浪微博的时间轴也只给出了10页,同样的折中处理. 
+url编码(默认是 `utf-8`),主要是处理 url 参数编码
 
 <a name="vmPath"></a>
 ### 6.8 vmPath
 
 基于classpath 下面的velocity模版文件路径,默认的`velocity\feilong-default-pager.vm` ,虽然已经包含了大部分需求功能,但是可能实际项目中可能有特殊的需求,因此可以使用自定义pager vm 模板
+
+参见 <a href="feilongDisplay-pager-template">feilongDisplay-pager-template</a>
 
 <a name="dynamicNavigationPageNumberConfig"></a>
 
@@ -287,7 +343,20 @@ url编码(默认是 `utf-8`)
 	1. 顺序不限制,不需要值大的写前面,程序会自动排序,比如你可以写成 `1=10&100=8&1000=6` 
 	1. 如果参数里面有相同名字的key,那么转换的时候取第一个值,比如`1000=6&1000 =7&100=8&1=10`,有效数据为`1000=6&100=8&1=10` 
 	1. 默认是 `1000=6&100=8&1=10`,如果设置为empty或者blank, 那么表示不使用动态显示的功能,永远显示10个页码 
-	1. 当然如果你需要不管什么时候都显示10个,除了将此值设置为empty或者blank外,你还可以设置为 `1000=10&100=10&1=10`,值设置为相同 
+	1. 当然如果你需要不管什么时候都显示10个,除了将此值设置为empty或者blank外,你还可以设置为 `1000=10&100=10&1=10`,值设置为相同
+
+示例: 当页码大于 1000的时候 显示 6个 
+
+```JAVA
+	<feilongDisplay:pager count="10000" pageSize="10" dynamicNavigationPageNumberConfig="1000=6" />
+```
+
+
+显示效果:
+
+![](http://i.imgur.com/rVmlZ2e.png)
+
+
 
 <a name="skin"></a>
 ### 6.10 skin
