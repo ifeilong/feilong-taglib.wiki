@@ -276,6 +276,7 @@
 ```
 
 <a name="pageParamName"></a>
+
 ### 6.4 pageParamName
 
 url分页页码参数,默认 `pageNo`
@@ -285,6 +286,7 @@ url分页页码参数,默认 `pageNo`
 ![](http://i.imgur.com/zikswj7.png)
 
 <a name="pagerHtmlAttributeName"></a>
+
 ### 6.5 pagerHtmlAttributeName
 
 vm被解析出来的文本,会被存在在这个变量中,作用域为 `pageContext`,以便重复使用, 默认值 `feilongPagerHtml`
@@ -314,7 +316,7 @@ vm被解析出来的文本,会被存在在这个变量中,作用域为 `pageCont
 ![](http://i.imgur.com/EgLJY9x.png)
 
 
-<a name="charsetType"></a>
+<a name="charsetTypepageParamName"></a>
 ### 6.6 charsetType
 
 url编码(默认是 `utf-8`),主要是处理 url 参数编码
