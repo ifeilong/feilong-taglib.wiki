@@ -11,14 +11,14 @@ selectedKey	|选中的key,可以不传,那么没有option会是选中状态,如�
 
 示例:
 
-##1.jsp 顶端 申明引用
+## 1.jsp 顶端 申明引用
 
 ```XML
 
 	<%@ taglib prefix="feilongDisplay" uri="http://java.feilong.com/tags-display"%>
 ```
 
-##2.代码编写  
+## 2.代码编写  
 
 场景描述:
 假设有 `i18n/education_zh_CN.properties` 内容如下:
@@ -33,7 +33,7 @@ selectedKey	|选中的key,可以不传,那么没有option会是选中状态,如�
 	edu.option8=其他
 
 
-###2.1我们现在需要在jsp中渲染成 select option 项,我们可以使用下面的方式:
+### 2.1我们现在需要在jsp中渲染成 select option 项,我们可以使用下面的方式:
 
 
 ```HTML
@@ -60,7 +60,7 @@ selectedKey	|选中的key,可以不传,那么没有option会是选中状态,如�
 ```
 
 
-###2.2 关于 selectedKey:
+### 2.2 关于 selectedKey:
 
 如果要做有值默认选中,那么可以设置  `selectedKey` 参数
 ```XML
@@ -87,7 +87,7 @@ selectedKey	|选中的key,可以不传,那么没有option会是选中状态,如�
 ```
     
     
-###2.3 关于 locale:
+### 2.3 关于 locale:
 如果此时我们有英文语言站点,他的配置文件是 i18n/education_en.properties,内容如下: 
 
 	edu.option1=Middle School

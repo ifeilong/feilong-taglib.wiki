@@ -19,18 +19,18 @@ pattern	|如果使用的 beginDateString 和 endDateString ,其format模式	|fal
 
 示例:
 
-##1.jsp 顶端 申明引用
+## 1.jsp 顶端 申明引用
 
 ```XML
 <%@ taglib prefix="feilong" uri="http://java.feilong.com/tags-common"%>
 ```
 
-##2.代码编写  
+## 2.代码编写  
 
 场景描述:
 循环输出100个商品,每个商品上线时间onlinetime在(当前时间-31天,当前时间)之间,那么显示"新品"
 
-###2.1beginDate+endDate 形式
+### 2.1 beginDate+endDate 形式
 
 ```XML
 <%
@@ -49,7 +49,7 @@ pattern	|如果使用的 beginDateString 和 endDateString ,其format模式	|fal
 
 springmvc将<%%>代码移动到 controller 里面
 
-###2.2 beginDateString+endDateString+pattern 形式
+### 2.2 beginDateString+endDateString+pattern 形式
 
 ```XML
 <feilong:isInTime beginDateString="2010年8月15日 00:00:00" endDateString="2016年8月15日 23:59:59" pattern="yyyy年MM月dd日 HH:mm:ss">

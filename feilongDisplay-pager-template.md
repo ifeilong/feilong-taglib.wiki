@@ -111,6 +111,7 @@ feilong pager 默认使用的 `feilong-taglib` jar 里面的 `velocity/feilong-d
 - <a href="#i18nMap">i18nMap对象 (国际化使用的文案)</a>,属性名字 `i18nMap`
 
 <a name="PagerVMParam"></a>
+
 ### 2.1 PagerVMParam 对象
 
 对象类型 : <a href="https://github.com/venusdrogon/feilong-taglib/blob/master/src/main/java/com/feilong/taglib/display/pager/command/PagerVMParam.java">`com.feilong.taglib.display.pager.command.PagerVMParam`</a>
@@ -136,6 +137,7 @@ pageParamName		|分页参数名称	|String	|1.0.6	|pageNo
 pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate":             {<br>"href": "/pager?page=-88888888&name=%E9%A3%9E%E5%A4%A9%E5%A5%94%E6%9C%88",<br>"templateValue": -88888888<br>},
 
 <a name="i18nMap"></a>
+
 ### 2.2 i18nMap对象 (国际化使用的文案)
 
 将 `messages/feilong-pager.properties` 配置文件的key和value转成了i18nMap对象,可以在vm模板中直接使用配置文件中的参数
@@ -143,6 +145,7 @@ pagerUrlTemplate	|分页链接模板	|PagerUrlTemplate	|1.0.6	|"pagerUrlTemplate
 示例参见 <a href="#properties">messages/feilong-pager.properties</a>
 
 <a name="properties"></a>
+
 ### 3. `messages/feilong-pager.properties`
  
 ![i18n](image/pager/7.png "i18n")
