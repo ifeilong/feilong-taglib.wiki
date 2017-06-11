@@ -33,7 +33,9 @@ selectedKey	|选中的key,可以不传,那么没有option会是选中状态,如�
 	edu.option8=其他
 
 
-### 2.1我们现在需要在jsp中渲染成 select option 项,我们可以使用下面的方式:
+### 2.1 需要在jsp中渲染成 select option 项,
+
+我们可以使用下面的方式:
 
 
 ```HTML
