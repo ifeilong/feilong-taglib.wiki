@@ -37,6 +37,27 @@ JSP版本的 `css/js合并以及版本控制` 的标签
 ```XML
 <link rel="stylesheet" type="text/css" media="screen" href="??js/payment/memberAddress.css,js/payment/order.css?20140514" />
 ```
+### 示例2:
+
+since 1.10.4 , 支持包裹原生态的写法,参见 #18
+
+```XML
+<%@ taglib prefix="feilongDisplay" uri="http://java.feilong.com/tags-display"%>
+```
+
+```XML
+<feilongDisplay:httpConcat version="2017" type="css" httpConcatSupport="true" domain="http://css.feilong.com:8888/">
+	<link rel="stylesheet" href="http://css.feilong.com:8888/res/feilong/css/feilong-all.css" type="text/css"></link>
+	<link rel="stylesheet" href="res/feilong/css/common.css" type="text/css"></link>
+	<link rel="stylesheet" href="res/feilong/css/taglib.css?version=123456" type="text/css"></link>
+</feilongDisplay:httpConcat>
+```
+ 
+渲染结果:
+
+```XML
+<link rel="stylesheet" type="text/css" media="screen" href="http://css.feilong.com:8888/??res/feilong/css/feilong-all.css,res/feilong/css/common.css,res/feilong/css/taglib.css?2017" />
+```
  
 ## 2 参数(Parameters):
  
