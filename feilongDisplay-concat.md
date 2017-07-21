@@ -1,9 +1,9 @@
-JSP版本的 `css/js合并以及版本控制` 的标签 
+JSP版 `css/js合并以及版本控制` 的标签 
 ==============
  
 ## 1 描述(Description):
 
-`HttpConcatTag` 一个JSP版本的 `css/js合并以及版本控制` 的`自定义标签` 
+`HttpConcatTag` 一个JSP版 `css/js合并以及版本控制` 的`自定义标签` 
 
 她能
 
@@ -39,7 +39,7 @@ JSP版本的 `css/js合并以及版本控制` 的标签
 ```
 ### 示例2:
 
-since 1.10.4 , 支持包裹原生态的写法,参见 #18
+since `1.10.4` , 支持包裹原生态的写法,参见 [#18](../issues/18)
 
 ```XML
 <%@ taglib prefix="feilongDisplay" uri="http://java.feilong.com/tags-display"%>
