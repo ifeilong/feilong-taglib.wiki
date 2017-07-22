@@ -21,20 +21,20 @@ since 1.10.5 推荐使用js来渲染二维码,
 
 ```XML
 
-	<!--用于 com.feilong.taglib.display.barcode.BarcodeTag -->
-	<dependency>
-		<groupId>com.feilong.platform.tools</groupId>
-		<artifactId>feilong-tools-barcode</artifactId>
-		<version>${version.feilong-platform}</version>
-	</dependency>
-	
-	
-	<!--用于 com.feilong.taglib.display.barcode.BarcodeTag -->
-	<dependency>
-		<groupId>com.feilong.platform.framework</groupId>
-		<artifactId>feilong-framework-accessor</artifactId>
-		<version>${version.feilong-platform}</version>
-	</dependency>
+<!--用于 com.feilong.taglib.display.barcode.BarcodeTag -->
+<dependency>
+	<groupId>com.feilong.platform.tools</groupId>
+	<artifactId>feilong-tools-barcode</artifactId>
+	<version>${version.feilong-platform}</version>
+</dependency>
+
+
+<!--用于 com.feilong.taglib.display.barcode.BarcodeTag -->
+<dependency>
+	<groupId>com.feilong.platform.framework</groupId>
+	<artifactId>feilong-framework-accessor</artifactId>
+	<version>${version.feilong-platform}</version>
+</dependency>
 
 ```
 
@@ -42,15 +42,15 @@ since 1.10.5 推荐使用js来渲染二维码,
 
 ```XML
 
-	<!-- barcode -->
-	<servlet>
-		<servlet-name>feilong-barcode</servlet-name>
-		<servlet-class>com.feilong.taglib.display.barcode.BarcodeServlet</servlet-class>
-	</servlet>
-	<servlet-mapping>
-		<servlet-name>feilong-barcode</servlet-name>
-		<url-pattern>/feilongbarcode</url-pattern>
-	</servlet-mapping>
+<!-- barcode -->
+<servlet>
+	<servlet-name>feilong-barcode</servlet-name>
+	<servlet-class>com.feilong.taglib.display.barcode.BarcodeServlet</servlet-class>
+</servlet>
+<servlet-mapping>
+	<servlet-name>feilong-barcode</servlet-name>
+	<url-pattern>/feilongbarcode</url-pattern>
+</servlet-mapping>
 	
 ```
 
@@ -73,7 +73,7 @@ encodeHintTypeMargin	|指定边距,单位像素	|false	 |1	 |true
 
 ```XML
 
-	<%@ taglib prefix="feilongDisplay" uri="http://java.feilong.com/tags-display"%>
+<%@ taglib prefix="feilongDisplay" uri="http://java.feilong.com/tags-display"%>
 
 ```
 
@@ -81,18 +81,18 @@ encodeHintTypeMargin	|指定边距,单位像素	|false	 |1	 |true
 
 ```XML
 
-	<div>呵呵呵呵</div>
-	<feilongDisplay:barcode barcodeId="test" height="180" width="180" />
-	<div>哈哈哈哈</div>
-	
-	<hr />
-	<div>encodeHintTypeMargin 0</div>
-	<feilongDisplay:barcode barcodeId="testencodeHintTypeMargin" height="180" width="180" encodeHintTypeMargin="0" contents="http://www.baidu.com" />
-	
-	<hr />
-	<div>begin baidu test</div>
-	<feilongDisplay:barcode barcodeId="testBaidu" height="180" width="180" contents="http://www.baidu.com" />
-	<div>end baidu test</div>
+<div>呵呵呵呵</div>
+<feilongDisplay:barcode barcodeId="test" height="180" width="180" />
+<div>哈哈哈哈</div>
+
+<hr />
+<div>encodeHintTypeMargin 0</div>
+<feilongDisplay:barcode barcodeId="testencodeHintTypeMargin" height="180" width="180" encodeHintTypeMargin="0" contents="http://www.baidu.com" />
+
+<hr />
+<div>begin baidu test</div>
+<feilongDisplay:barcode barcodeId="testBaidu" height="180" width="180" contents="http://www.baidu.com" />
+<div>end baidu test</div>
 	
 ```
 
