@@ -15,7 +15,7 @@ selectedKey	|选中的key,可以不传,那么没有option会是选中状态,如�
 
 ```XML
 
-	<%@ taglib prefix="feilongDisplay" uri="http://java.feilong.com/tags-display"%>
+<%@ taglib prefix="feilongDisplay" uri="http://java.feilong.com/tags-display"%>
 ```
 
 ## 2.代码编写  
@@ -40,25 +40,25 @@ selectedKey	|选中的key,可以不传,那么没有option会是选中状态,如�
 
 ```HTML
 	
-	<select name="education">
-	    <feilongDisplay:option baseName="i18n/education" />
-	</select>
+<select name="education">
+    <feilongDisplay:option baseName="i18n/education" />
+</select>
 
 ```
 此时页面渲染结果为
 
 ```HTML
 
-	<select name="education">
-	    <option value="edu.option1">初中</option>
-	    <option value="edu.option2">高中</option>
-	    <option value="edu.option3">中专</option>
-	    <option value="edu.option4">大专</option>
-	    <option value="edu.option5">本科</option>
-	    <option value="edu.option6">硕士</option>
-	    <option value="edu.option7">博士</option>
-	    <option value="edu.option8">其他</option>
-	</select>
+<select name="education">
+    <option value="edu.option1">初中</option>
+    <option value="edu.option2">高中</option>
+    <option value="edu.option3">中专</option>
+    <option value="edu.option4">大专</option>
+    <option value="edu.option5">本科</option>
+    <option value="edu.option6">硕士</option>
+    <option value="edu.option7">博士</option>
+    <option value="edu.option8">其他</option>
+</select>
 ```
 
 
@@ -67,25 +67,25 @@ selectedKey	|选中的key,可以不传,那么没有option会是选中状态,如�
 如果要做有值默认选中,那么可以设置  `selectedKey` 参数
 ```XML
 
-	<select name="education2">
-	   <feilongDisplay:option baseName="i18n/education" selectedKey="edu.option6" />
-	</select>
+<select name="education2">
+   <feilongDisplay:option baseName="i18n/education" selectedKey="edu.option6" />
+</select>
 ```
 
 此时页面渲染结果为
 
 ```HTML
 
-	<select name="education2">
-	    <option value="edu.option1">初中</option>
-	    <option value="edu.option2">高中</option>
-	    <option value="edu.option3">中专</option>
-	    <option value="edu.option4">大专</option>
-	    <option value="edu.option5">本科</option>
-	    <option value="edu.option6" selected="selected">硕士</option>
-	    <option value="edu.option7">博士</option>
-	    <option value="edu.option8">其他</option>
-	</select>
+<select name="education2">
+    <option value="edu.option1">初中</option>
+    <option value="edu.option2">高中</option>
+    <option value="edu.option3">中专</option>
+    <option value="edu.option4">大专</option>
+    <option value="edu.option5">本科</option>
+    <option value="edu.option6" selected="selected">硕士</option>
+    <option value="edu.option7">博士</option>
+    <option value="edu.option8">其他</option>
+</select>
 ```
     
     
@@ -102,24 +102,24 @@ selectedKey	|选中的key,可以不传,那么没有option会是选中状态,如�
 
 ```XML
 
-	<%
-        //此处是演示代码,实际开发过程中,不允许使用  <% %> 里面写jsp scriptlet
-        request.setAttribute("enLocale", Locale.ENGLISH);
-    %>
-    
-    <select name="education3">
-        <feilongDisplay:option baseName="i18n/education" selectedKey="edu.option2" locale="${enLocale}" /> 
-    </select>
+<%
+    //此处是演示代码,实际开发过程中,不允许使用  <% %> 里面写jsp scriptlet
+    request.setAttribute("enLocale", Locale.ENGLISH);
+%>
+
+<select name="education3">
+    <feilongDisplay:option baseName="i18n/education" selectedKey="edu.option2" locale="${enLocale}" /> 
+</select>
 ```        
 
 返回:
 
 ```HTML
 
-	<select name="education3">
-	    <option value="edu.option1">Middle School</option>
-	    <option value="edu.option2" selected="selected">Junior College</option>
-	    <option value="edu.option3">Bachelor</option>
-	    <option value="edu.option4">Others(Master/PHD)</option>
-	</select>
+<select name="education3">
+    <option value="edu.option1">Middle School</option>
+    <option value="edu.option2" selected="selected">Junior College</option>
+    <option value="edu.option3">Bachelor</option>
+    <option value="edu.option4">Others(Master/PHD)</option>
+</select>
 ```

@@ -12,27 +12,27 @@
 
 ```XML
 
-    <dependency>
-        <groupId>com.feilong.platform.taglib</groupId>
-        <artifactId>feilong-taglib-common</artifactId>
-        <version>${version.feilong-platform}</version>
-    </dependency>
-    <dependency>
-        <groupId>com.feilong.platform.taglib</groupId>
-        <artifactId>feilong-taglib-display</artifactId>
-        <version>${version.feilong-platform}</version>
-    </dependency>
+<dependency>
+    <groupId>com.feilong.platform.taglib</groupId>
+    <artifactId>feilong-taglib-common</artifactId>
+    <version>${version.feilong-platform}</version>
+</dependency>
+<dependency>
+    <groupId>com.feilong.platform.taglib</groupId>
+    <artifactId>feilong-taglib-display</artifactId>
+    <version>${version.feilong-platform}</version>
+</dependency>
 ```
 
 修改成
 
 ```XML
-		<!--feilong-taglib -->
-		<dependency>
-			<groupId>com.feilong.platform</groupId>
-			<artifactId>feilong-taglib</artifactId>
-			<version>${version.feilong-platform}</version>
-		</dependency>
+<!--feilong-taglib -->
+<dependency>
+	<groupId>com.feilong.platform</groupId>
+	<artifactId>feilong-taglib</artifactId>
+	<version>${version.feilong-platform}</version>
+</dependency>
 
 ```
 
