@@ -93,6 +93,10 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 
 ```XML
 <feilongDisplay:httpConcat type="js" domain="${staticbase}/" version="${version_js}">
+
+	<!-- 我是html行注释--!>
+	<%-- 我是jsp注释	--%>
+
 	<%-- 注意js 加载顺序,有依赖关系	--%>
 	scripts/pdp/pdp-common.js
 	scripts/pdp/sub_salesProperties.js
@@ -104,8 +108,6 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 	--%>
 	scripts/pdp/sub_sns.js
 
-	<%-- handlebars--%>
-	scripts/util/handlebars/handlebars-v3.0.3.js
 </feilongDisplay:httpConcat> 
 ```
 
