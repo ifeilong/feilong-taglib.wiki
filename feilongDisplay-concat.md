@@ -61,7 +61,7 @@ since `1.10.4` , 支持包裹原生态的写法,参见 [#18](../issues/18)
 
 ### 示例 3:
 
-since `1.11.2` , 支持无参格式,全部属性使用全局配置
+since `1.11.3` , 支持无参格式,全部属性使用全局配置
 
 ```XML
 <%@ taglib prefix="feilongDisplay" uri="http://java.feilong.com/tags-display"%>
@@ -80,7 +80,7 @@ since `1.11.2` , 支持无参格式,全部属性使用全局配置
 
 参数	|说明	|类型	|Since	|默认值	|required|示例
 :---- | :---------|:---- | :---------| :---------| :---------| :---------
-type	|资源类型, 可用值 js或者css, 忽视大小写|	String	|1.0	|无	|false 1.11.2 改成非必须参数|js
+type	|资源类型, 可用值 js或者css, 忽视大小写|	String	|1.0	|无	|false 1.11.3 改成非必须参数|js
 version	|版本号,不建议直接使用时间戳,容易被黑客CDN攻击,建议使用md5参数或者随机数|	String	|1.0	|无	|true|j16b3adc77c0d3e9df617d3178fe43445
 domain	|域名,某些商城有子域名|	String	|1.0	|无	|false|http://image.nikestore.com.cn ,也可以写成 http://image.nikestore.com.cn/ (最后带/)
 root	|目录|	String	|1.0	|无	|false|设置root为'/script' 会拼成http://staging.nikestore.com.cn/script/??jquery/jquery-1.4.2.min.js?16b3adc77c0d3e9df617d3178fe43445
@@ -140,14 +140,14 @@ httpConcatSupport	|是否支持 http concat(如果设置这个参数,本次渲�
 httpconcat.support=false
 
 #---------------------------------------------------
-# domain config since 1.11.2
+# domain config since 1.11.3
 #---------------------------------------------------
 
 # 如果没有配置或者是空,不会解析
 httpconcat.domain=
 
 #---------------------------------------------------
-# version config since 1.11.2
+# version config since 1.11.3
 #---------------------------------------------------
 
 # httpconcat version 作用域里面变量名字
@@ -215,7 +215,7 @@ httpconcat.support=false
 
 ```JAVA
 #---------------------------------------------------
-# domain config since 1.11.2
+# domain config since 1.11.3
 #---------------------------------------------------
 
 # 如果没有配置或者是空,不会解析
@@ -235,7 +235,7 @@ httpconcat.domain=http://css.feilong.com:8888/
 
 ```JAVA
 #---------------------------------------------------
-# version config since 1.11.2
+# version config since 1.11.3
 #---------------------------------------------------
 
 # httpconcat version 作用域里面变量名字
@@ -260,7 +260,7 @@ httpconcat.version.search.scope=request
 
 ```JAVA
 #---------------------------------------------------
-# version config since 1.11.2
+# version config since 1.11.3
 #---------------------------------------------------
 
 # version值的加密格式,值可以是 md5 或者sha1 (忽视大小写)
@@ -281,7 +281,7 @@ httpconcat.version.encode=md5
 
 ```JAVA
 #---------------------------------------------------
-# version config since 1.11.2
+# version config since 1.11.3
 #---------------------------------------------------
 
 # 当version 值是 指定value的时候, 每次自动变
