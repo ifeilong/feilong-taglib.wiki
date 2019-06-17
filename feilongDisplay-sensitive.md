@@ -148,6 +148,7 @@ com.feilong.taglib.display.sensitive.SensitiveUtil.parse(String, SensitiveConfig
 
 注意:此功能 `since 1.13.3`
 
+![sensitive config](http://venusdrogon.github.io/feilong-platform/mysource/feilong-taglib/sensitive1.jpg)
 
 
 --完
