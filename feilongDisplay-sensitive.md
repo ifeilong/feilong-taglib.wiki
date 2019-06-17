@@ -131,3 +131,21 @@ type	|类型,可以有 mobile,chineseName,address,email(忽视大小写)|true	|�
 com.feilong.taglib.display.sensitive.SensitiveUtil.parse(String, SensitiveConfig)
 ```
 方法
+
+## 7.Q&A
+
+### 7.1 我想要 手机号码 前 3 后 3 怎么做?
+
+目前 com.feilong.taglib.display.sensitive.SensitiveType 中的 手机号码是  前 3 后 4 , 也就是说 
+
+13800001234 会被掩码 为 138*****1234
+
+如果 你需要 前3 后3 , 你需要在 `config/sensitive.properties` 中配置 
+
+`sensitive.mobile=3,3`
+
+优先级会高于 `com.feilong.taglib.display.sensitive.SensitiveType.MOBILE`
+
+
+
+--完
