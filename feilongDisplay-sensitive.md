@@ -98,6 +98,8 @@ type	|类型,可以有 mobile,chineseName,address,email(忽视大小写)|true	|�
 
 1. 如果value是null 或者 empty,直接返回 value
 
+1. 优先读取 `config/sensitive.properties` 中的配置 
+
 1. 如果type是 `mobile`
 	1. 前三后四明文显示,其余mask显示
 	
@@ -114,8 +116,7 @@ type	|类型,可以有 mobile,chineseName,address,email(忽视大小写)|true	|�
 	2. 如果`@`前面有`2-4`个字符,那么第1个字符显示,其余均mask显示
 	3. 如果`@`前面有`5-6`个字符,那么第1个字符以及`@`前面一个字符显示,其余均mask显示
 	4. 如果`@`前面有`>6`个字符,那么第1个字符,第2个字符,`@`前面1个字符,`@`前面2个字符显示,其余均mask显示
-	
-1. 如果type不是上述类型,将抛出异常
+
 
 ## 5.示例
 
