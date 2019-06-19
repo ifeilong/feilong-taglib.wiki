@@ -147,7 +147,7 @@ com.feilong.taglib.display.sensitive.SensitiveUtil.parse(String, SensitiveConfig
 
 优先级会高于 `com.feilong.taglib.display.sensitive.SensitiveType.MOBILE`
 
-注意:此功能 `since 1.13.3`
+注意:此功能 `since 1.14.0`
 
 ![sensitive config](http://venusdrogon.github.io/feilong-platform/mysource/feilong-taglib/sensitive1.jpg)
 
